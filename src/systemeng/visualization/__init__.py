@@ -6,6 +6,7 @@ from .grid import comparison_grid
 from .html import export_html
 from .importance import architectural_importance_section
 from .layers import interval_bars, pareto_front_layer, plot_dots
+from .notebook import display_notebook
 from .outcomes import joint_outcome_atlas, joint_outcomes, outcome_tradespace
 from .overlays import (
     ReferenceDesign,
@@ -36,6 +37,7 @@ __all__ = [
     "architectural_importance_section",
     "comparison_grid",
     "decision_atlas",
+    "display_notebook",
     "export_chart",
     "export_html",
     "export_pdf",

@@ -7,7 +7,8 @@ from pathlib import Path
 import vl_convert as vl
 
 from ._table_html import TABLE_SCRIPT, TABLE_STYLE, table_html
-from .report import Figure, Report
+from .report import Figure, Report, Section
+from .tables import Table
 
 _STYLE = """
   body { margin: 0; background: #fff; color: #162435; font: 1rem/1.55 system-ui, sans-serif; }
@@ -42,31 +43,52 @@ def export_html(report: Report, path: Path) -> Path:
         The output path. The runtime is bundled once; use inline chart data
         for an offline report.
     """
-    body = [f"<main><h1>{escape(report.title)}</h1>"]
-    if report.introduction:
-        body.append(f"<p>{escape(report.introduction)}</p>")
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_text(_render_html(report), encoding="utf-8")
+    return path
+
+
+def _render_html(content: Report | Section | Figure | Table) -> str:
+    body = ["<main>"]
     specs = []
     has_table_controls = False
-    for section in report.sections:
+
+    def add_block(block: Figure | Table) -> None:
+        nonlocal has_table_controls
+        if isinstance(block, Figure):
+            chart_id = f"chart-{len(specs) + 1}"
+            specs.append(block.chart.to_dict())
+            body.append(f'<figure><div class="chart" id="{chart_id}"></div>')
+            if block.caption:
+                body.append(
+                    f"<figcaption>{escape(block.caption)}</figcaption>"
+                )
+            body.append("</figure>")
+        else:
+            body.append(table_html(block))
+            has_table_controls = has_table_controls or bool(block.rows)
+
+    def add_section(section: Section) -> None:
         body.append(f"<section><h2>{escape(section.title)}</h2>")
         if section.introduction:
             body.append(f"<p>{escape(section.introduction)}</p>")
         for block in section.blocks:
-            if isinstance(block, Figure):
-                chart_id = f"chart-{len(specs) + 1}"
-                specs.append(block.chart.to_dict())
-                body.append(
-                    f'<figure><div class="chart" id="{chart_id}"></div>'
-                )
-                if block.caption:
-                    body.append(
-                        f"<figcaption>{escape(block.caption)}</figcaption>"
-                    )
-                body.append("</figure>")
-            else:
-                body.append(table_html(block))
-                has_table_controls = has_table_controls or bool(block.rows)
+            add_block(block)
         body.append("</section>")
+
+    if isinstance(content, Report):
+        title = content.title
+        body.append(f"<h1>{escape(title)}</h1>")
+        if content.introduction:
+            body.append(f"<p>{escape(content.introduction)}</p>")
+        for section in content.sections:
+            add_section(section)
+    elif isinstance(content, Section):
+        title = content.title
+        add_section(content)
+    else:
+        title = content.caption or "Study visualization"
+        add_block(content)
     body.append("</main>")
 
     scripts = f"<script>{TABLE_SCRIPT}</script>" if has_table_controls else ""
@@ -87,13 +109,10 @@ def export_html(report: Report, path: Path) -> Path:
             "</script>"
         )
 
-    path.parent.mkdir(parents=True, exist_ok=True)
-    path.write_text(
+    return (
         '<!doctype html>\n<html lang="en"><head><meta charset="utf-8">'
         '<meta name="viewport" content="width=device-width, initial-scale=1">'
-        f"<title>{escape(report.title)}</title>"
+        f"<title>{escape(title)}</title>"
         f"<style>{_STYLE}{TABLE_STYLE}</style></head>"
-        f"<body>{'\n'.join(body)}{scripts}</body></html>",
-        encoding="utf-8",
+        f"<body>{'\n'.join(body)}{scripts}</body></html>"
     )
-    return path

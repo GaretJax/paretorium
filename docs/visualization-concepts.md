@@ -99,6 +99,7 @@ already return sections that can be inserted into a report.
 
 | Output | What it preserves |
 | --- | --- |
+| Notebook output | Interactive charts and tables in a cell, individually or as a section or report. See the [Colab tutorial](colab.md). |
 | Standalone SVG | A single chart as vector artwork. |
 | Standalone HTML | A single chart with a bundled runtime and chart interactions. |
 | Report HTML | Figures and semantic tables, with independent table sort and filter controls. Table interactions don't update charts. |

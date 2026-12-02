@@ -12,6 +12,7 @@ nav = [
     { "Run your first trade study" = "example.md" },
     { "Create your first tradespace" = "visualization-tutorial.md" },
     { "Review a satellite tradespace" = "satellite.md" },
+    { "Compare speed and power in Google Colab" = "colab.md" },
   ] },
   { "How-to guides" = [
     { "Author a study" = "authoring.md" },

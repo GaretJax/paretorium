@@ -126,6 +126,16 @@ publish a report. `export_chart()` instead exports a standalone chart.
     options:
       heading_level: 3
 
+## Interactive notebook display
+
+Install with `uv sync --locked --extra notebook`. See the
+[Colab tutorial](../colab.md) for a walkthrough. The same function works
+in Jupyter and other IPython notebook frontends that allow scripted HTML.
+
+::: systemeng.visualization.display_notebook
+    options:
+      heading_level: 3
+
 ## Composable chart layers
 
 Use these native Altair layers when you want to supply your own data and

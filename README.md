@@ -44,9 +44,16 @@ Start with [Create your first tradespace](docs/visualization-tutorial.md),
 or see [How visualization is organized](docs/visualization-concepts.md)
 to choose a view.
 
+## Work in a notebook
+
+Install with `uv sync --locked --extra notebook` and use
+`systemeng.visualization.display_notebook` to show charts, sortable tables,
+atlases, or whole reports in an output cell. Follow the
+[Colab speed–power tutorial](docs/colab.md) to build a small study step by step.
+
 ## Tests
 
 ```bash
 uv run --locked python -m unittest discover -s tests -p test_framework.py -v
-uv run --locked --extra visualization --extra propulsion --extra excel python -m unittest discover -s tests -v
+uv run --locked --all-extras python -m unittest discover -s tests -v
 ```

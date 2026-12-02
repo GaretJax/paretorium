@@ -12,6 +12,7 @@ dependencies = []
 
 [project.optional-dependencies]
 excel = ["openpyxl>=3.1,<4"]
+notebook = ["systemeng[visualization]", "ipython>=8,<10"]
 propulsion = ["scipy>=1.16.3,<2"]
 visualization = [
     "altair>=5,<7",
