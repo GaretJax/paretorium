@@ -9,8 +9,7 @@ from dataclasses import replace
 from pathlib import Path
 from random import Random
 
-from studies.example_backup import study as backup
-from systemeng import (
+from paretorium import (
     Beta,
     Binomial,
     Concept,
@@ -33,6 +32,7 @@ from systemeng import (
     pareto_front,
     summarize,
 )
+from studies.example_backup import study as backup
 
 
 class StudyTest(unittest.TestCase):
@@ -296,14 +296,14 @@ class StudyTest(unittest.TestCase):
     def test_cli_accepts_new_study_outside_checkout(self):
         with tempfile.TemporaryDirectory() as directory:
             Path(directory, "area_study.py").write_text(
-                "from systemeng import Study, Metric, Parameter, Port, Model\n"
+                "from paretorium import Study, Metric, Parameter, Port, Model\n"
                 "def area(concept, inputs): return {'area': inputs['side'] ** 2}\n"
                 "custom = Study('tile_area', parameters=(Parameter('side', 'Side', 'm', 3),),\n"
                 "  models=(Model('area', (Port('side', 'm'),), (Port('area', 'm2'),), area),),\n"
                 "  metrics=(Metric('area', 'm2', objective='max', utility=lambda x: x / 10),))\n",
                 encoding="utf-8",
             )
-            command = (sys.executable, "-m", "systemeng", "area_study:custom")
+            command = (sys.executable, "-m", "paretorium", "area_study:custom")
             check = subprocess.run(
                 (*command, "--check"),
                 cwd=directory,

@@ -11,7 +11,7 @@ def architectural_importance_section(
     """Build first-order, per-option, and decision-pair tables for one analysis.
 
     Args:
-        result: One scenario/metric result from `systemeng.architectural_importance`.
+        result: One scenario/metric result from `paretorium.architectural_importance`.
             The tables use its selected weighting and preserve signed remainders.
 
     Returns:

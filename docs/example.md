@@ -8,7 +8,7 @@ From the checkout root, with Python 3.13 and `uv` installed:
 
 ```bash
 uv sync --locked
-uv run --locked python -m systemeng studies.example_backup --check
+uv run --locked python -m paretorium studies.example_backup --check
 ```
 
 Expect `Validated workshop_backup`. The runner checked the model inputs and dependencies for each compatible concept without drawing samples.
@@ -16,7 +16,7 @@ Expect `Validated workshop_backup`. The runner checked the model inputs and depe
 ## 2. Run the study
 
 ```bash
-uv run --locked python -m systemeng studies.example_backup \
+uv run --locked python -m paretorium studies.example_backup \
   --samples 100 --seed 42 --summary-only --out runs/example-backup.json
 ```
 

@@ -19,8 +19,8 @@ these lines to run 100 draws per design and scenario with a fixed seed:
 from pathlib import Path
 
 from studies.example_backup import study
-from systemeng import summarize
-from systemeng.visualization import (
+from paretorium import summarize
+from paretorium.visualization import (
     Figure,
     Report,
     Section,

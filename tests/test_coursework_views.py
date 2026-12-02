@@ -4,7 +4,7 @@ import unittest
 from dataclasses import replace
 from random import Random
 
-from systemeng import (
+from paretorium import (
     Concept,
     ConceptSummary,
     Decision,
@@ -18,7 +18,7 @@ from systemeng import (
 try:
     import vl_convert as vl
 
-    from systemeng.visualization import (
+    from paretorium.visualization import (
         DecisionColor,
         Figure,
         ReferenceDesign,

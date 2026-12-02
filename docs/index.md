@@ -1,4 +1,4 @@
-# systemeng
+# Paretorium
 
 A Python framework for architecture trade studies. Define decisions, model dependencies, and uncertain inputs, then compare compatible concepts under explicit scenarios.
 

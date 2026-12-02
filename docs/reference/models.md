@@ -1,19 +1,19 @@
 # Models and metrics
 
-Model declarations are public imports from `systemeng`. The optional
+Model declarations are public imports from `paretorium`. The optional
 single-attribute utility curves and the weighted geometric mean come
-from `systemeng.utility` and do not require the visualization extra.
+from `paretorium.utility` and do not require the visualization extra.
 
-::: systemeng.Model
+::: paretorium.Model
 
-::: systemeng.Port
+::: paretorium.Port
 
-::: systemeng.Metric
+::: paretorium.Metric
 
-::: systemeng.utility.LinearUtility
+::: paretorium.utility.LinearUtility
 
-::: systemeng.utility.PiecewiseLinearUtility
+::: paretorium.utility.PiecewiseLinearUtility
 
-::: systemeng.utility.PchipUtility
+::: paretorium.utility.PchipUtility
 
-::: systemeng.utility.weighted_geometric_mean
+::: paretorium.utility.weighted_geometric_mean

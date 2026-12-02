@@ -1,5 +1,5 @@
 {
-  "name": "systemeng-docs",
+  "name": "paretorium-docs",
   "private": true,
   "scripts": {
     "docs:build": "uv run --locked --group docs zensical build",

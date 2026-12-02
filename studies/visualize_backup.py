@@ -2,8 +2,8 @@
 
 from pathlib import Path
 
-from systemeng import summarize
-from systemeng.visualization import (
+from paretorium import summarize
+from paretorium.visualization import (
     Figure,
     Report,
     Section,

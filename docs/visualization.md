@@ -23,8 +23,8 @@ and scenario.
 from pathlib import Path
 
 from studies.example_backup import study
-from systemeng import summarize
-from systemeng.visualization import export_chart, tradespace, tradespace_table
+from paretorium import summarize
+from paretorium.visualization import export_chart, tradespace, tradespace_table
 
 result = study.run(samples=100, seed=42)
 summaries = summarize(result.evaluations)
@@ -76,8 +76,8 @@ from dataclasses import replace
 from pathlib import Path
 
 from studies.example_satellite import study
-from systemeng import summarize
-from systemeng.visualization import comparison_grid, export_chart
+from paretorium import summarize
+from paretorium.visualization import comparison_grid, export_chart
 
 result = study.run(samples=128, seed=42)
 summaries = summarize(result.evaluations)
@@ -129,7 +129,7 @@ nearby points can overlap, so select only the designs you want to discuss.
 Add `DecisionColor` to a tradespace:
 
 ```python
-from systemeng.visualization import DecisionColor
+from paretorium.visualization import DecisionColor
 
 chart = tradespace(
     summaries,
@@ -181,7 +181,7 @@ comparison tables, and outcome plot legends.
 from pathlib import Path
 
 from studies.example_backup import study
-from systemeng.visualization import export_chart, joint_outcomes, outcome_tradespace
+from paretorium.visualization import export_chart, joint_outcomes, outcome_tradespace
 
 result = study.run(samples=100, seed=42)
 metrics = {metric.id: metric for metric in study.metrics}
@@ -242,7 +242,7 @@ To build a report section with automatic shared ranges, list the
 design in two scenarios:
 
 ```python
-from systemeng.visualization import joint_outcome_atlas
+from paretorium.visualization import joint_outcome_atlas
 
 section = joint_outcome_atlas(
     result.evaluations,
@@ -262,7 +262,7 @@ bounds to the atlas to crop every figure to the same region.
 ## Show limits on utility curves
 
 ```python
-from systemeng.visualization import utility_curve
+from paretorium.visualization import utility_curve
 
 curve = utility_curve(metrics["power_margin"], domain=(-10, 45), show_limits=True)
 ```
@@ -282,7 +282,7 @@ bounds and leave room to see the shaded side.
 Pass the same `Theme` to views or layers to share their visual style:
 
 ```python
-from systemeng.visualization import Theme, parameter_atlas
+from paretorium.visualization import Theme, parameter_atlas
 
 review_theme = Theme(
     pareto_color="#6d28d9",
@@ -305,12 +305,12 @@ mark styling. Page layout and table formatting are separate.
 
 Use the individual components when a built-in view isn't what you need.
 Each returns a native Altair layer. You can combine it with other
-`systemeng` layers or with any compatible Altair chart:
+`paretorium` layers or with any compatible Altair chart:
 
 ```python
 import altair as alt
 
-from systemeng.visualization import interval_bars, pareto_front_layer, plot_dots
+from paretorium.visualization import interval_bars, pareto_front_layer, plot_dots
 
 data = alt.InlineData(values=[
     {"cost": 430, "reserve": 130, "low": 95, "high": 155, "charger": "basic"},

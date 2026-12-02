@@ -32,7 +32,7 @@ JSON remains the default. For spreadsheets or tabular tools, write a
 bundle of UTF-8 CSV files to a new or empty directory:
 
 ```bash
-uv run --locked python -m systemeng studies.example_backup \
+uv run --locked python -m paretorium studies.example_backup \
   --samples 100 --seed 42 --format csv --out runs/backup-csv
 ```
 
@@ -52,7 +52,7 @@ with explicit column types. The files are exports, not a way to reload
 a study or resume a run.
 
 From Python, call
-[`export_run_csv(study, result, directory)`](reference/analysis.md#systemeng.interchange.export_run_csv)
+[`export_run_csv(study, result, directory)`](reference/analysis.md#paretorium.interchange.export_run_csv)
 with an existing `RunResult` to export without rerunning models.
 
 ## Architectural importance
@@ -61,7 +61,7 @@ Use `architectural_importance()` on individual evaluations, not summary
 medians. Select one metric and scenario:
 
 ```python
-from systemeng import architectural_importance
+from paretorium import architectural_importance
 
 importance = architectural_importance(
     result.evaluations,
@@ -88,14 +88,14 @@ descriptive measures, not causal attributions or shares that must sum to
 100%. A constant outcome has undefined normalized results (`None`).
 
 Pass the result to
-[`architectural_importance_section()`](reference/visualization.md#systemeng.visualization.architectural_importance_section)
+[`architectural_importance_section()`](reference/visualization.md#paretorium.visualization.architectural_importance_section)
 to add the three tables to an HTML or PDF report. For a workbook,
 install the optional `excel` extra (`uv sync --locked --extra excel`)
 and export the same analysis:
 
 ```python
 from pathlib import Path
-from systemeng.interchange import export_importance_xlsx
+from paretorium.interchange import export_importance_xlsx
 
 export_importance_xlsx(importance, Path("runs/importance.xlsx"))
 ```

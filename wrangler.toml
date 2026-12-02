@@ -1,10 +1,10 @@
-name = "systemeng-docs"
+name = "paretorium-docs"
 compatibility_date = "2026-01-01"
 workers_dev = false
 preview_urls = false
 
 [[routes]]
-pattern = "syseng.pearlfleet.net"
+pattern = "paretorium.stoppani.name"
 custom_domain = true
 
 [assets]

@@ -5,8 +5,7 @@ import unittest
 from math import isfinite, log1p, pi, sqrt
 from pathlib import Path
 
-from studies.example_satellite import study as satellite
-from systemeng import (
+from paretorium import (
     Beta,
     Discrete,
     Lognormal,
@@ -16,14 +15,14 @@ from systemeng import (
     Scenario,
     Triangular,
 )
-from systemeng.utility import PchipUtility, PiecewiseLinearUtility
+from paretorium.utility import PchipUtility, PiecewiseLinearUtility
+from studies.example_satellite import study as satellite
 
 try:
     import altair as alt
     from pypdf import PdfReader
 
-    from studies.visualize_satellite import build_report
-    from systemeng.visualization import (
+    from paretorium.visualization import (
         Column,
         Figure,
         Report,
@@ -36,6 +35,7 @@ try:
         parameter_distribution,
         utility_curve,
     )
+    from studies.visualize_satellite import build_report
 except ModuleNotFoundError as exc:
     if exc.name not in {"altair", "vl_convert", "pypdf", "reportlab"}:
         raise

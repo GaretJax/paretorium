@@ -21,7 +21,7 @@ study workflow, not how to predict or size the real PEARL vehicle.
    uv build --wheel --out-dir runs/colab-wheel
    ```
 
-4. Upload the resulting `systemeng-…-py3-none-any.whl` in Colab's **Files**
+4. Upload the resulting `paretorium-…-py3-none-any.whl` in Colab's **Files**
    sidebar. Leave it in the notebook's working directory (`/content` by
    default). Run the notebook's install cell to install the wheel and its
    `notebook` extra. No GitHub credentials are needed in Colab. Upload only
@@ -79,7 +79,7 @@ comparison on the same run; you don't need to rerun the simulation. To
 try a different head-sea drag assumption instead, change the scenario
 and rerun from the assumptions cell so the model evaluates the new inputs.
 
-Use [`display_notebook()`](reference/visualization.md#systemeng.visualization.display_notebook)
+Use [`display_notebook()`](reference/visualization.md#paretorium.visualization.display_notebook)
 with any built-in visualization: pass an Altair chart, `Figure`, `Table`,
 atlas `Section`, or `Report`. The output uses a bundled Vega runtime, so it
 needs neither a CDN nor an export file for inline data. It keeps the

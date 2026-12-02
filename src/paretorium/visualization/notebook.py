@@ -28,7 +28,7 @@ def display_notebook(
             an atlas or a full report, can scroll inside the frame.
 
     Raises:
-        ImportError: IPython is not installed. Install `systemeng[notebook]`.
+        ImportError: IPython is not installed. Install `paretorium[notebook]`.
         TypeError: The content is not a supported visualization object.
         ValueError: The height is not a positive integer.
     """
@@ -45,7 +45,7 @@ def display_notebook(
         from IPython.display import HTML, display
     except ImportError as exc:
         raise ImportError(
-            "Notebook display needs IPython; install systemeng[notebook]."
+            "Notebook display needs IPython; install paretorium[notebook]."
         ) from exc
 
     page = escape(_render_html(content), quote=True)

@@ -40,7 +40,7 @@ def comparison_grid(
     """Compare an ordered set of metric pairs in a native Altair grid.
 
     Args:
-        summaries: Concept summaries, as returned by `systemeng.summarize`.
+        summaries: Concept summaries, as returned by `paretorium.summarize`.
         scenario: Scenario ID shared by all panels.
         pairs: One or more ordered (horizontal, vertical) pairs of distinct
             objective metrics. Each panel uses only its own pair for Pareto

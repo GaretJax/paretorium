@@ -1,6 +1,6 @@
 # How visualization is organized
 
-`systemeng.visualization` is an optional package for inspecting a study,
+`paretorium.visualization` is an optional package for inspecting a study,
 comparing its designs, and publishing the results. It works with the same
 study objects and results as the core framework. It does not run models,
 resample inputs, or change a study's objectives. Install it with

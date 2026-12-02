@@ -1,30 +1,30 @@
 # Analysis
 
-Public imports from `systemeng`.
+Public imports from `paretorium`.
 
-::: systemeng.summarize
+::: paretorium.summarize
 
-::: systemeng.pareto_front
+::: paretorium.pareto_front
 
-::: systemeng.ConceptSummary
+::: paretorium.ConceptSummary
 
-::: systemeng.MetricSummary
+::: paretorium.MetricSummary
 
-::: systemeng.architectural_importance
+::: paretorium.architectural_importance
 
-::: systemeng.ArchitecturalImportance
+::: paretorium.ArchitecturalImportance
 
-::: systemeng.DecisionImportance
+::: paretorium.DecisionImportance
 
-::: systemeng.OptionImportance
+::: paretorium.OptionImportance
 
-::: systemeng.PairImportance
+::: paretorium.PairImportance
 
 ## Tabular exports
 
-Import from `systemeng.interchange`. CSV uses the standard library;
+Import from `paretorium.interchange`. CSV uses the standard library;
 the Excel exporter requires the optional `excel` extra.
 
-::: systemeng.interchange.export_run_csv
+::: paretorium.interchange.export_run_csv
 
-::: systemeng.interchange.export_importance_xlsx
+::: paretorium.interchange.export_importance_xlsx

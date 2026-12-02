@@ -1,21 +1,21 @@
 # Parameters and uncertainty
 
-Public imports from `systemeng`.
+Public imports from `paretorium`.
 
-::: systemeng.Parameter
+::: paretorium.Parameter
 
-::: systemeng.ParameterCase
+::: paretorium.ParameterCase
 
-::: systemeng.Distribution
+::: paretorium.Distribution
 
-::: systemeng.Uniform
+::: paretorium.Uniform
 
-::: systemeng.Triangular
+::: paretorium.Triangular
 
-::: systemeng.Lognormal
+::: paretorium.Lognormal
 
-::: systemeng.Discrete
+::: paretorium.Discrete
 
-::: systemeng.Beta
+::: paretorium.Beta
 
-::: systemeng.Binomial
+::: paretorium.Binomial

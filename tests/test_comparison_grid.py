@@ -5,7 +5,7 @@ import unittest
 from dataclasses import replace
 from pathlib import Path
 
-from systemeng import (
+from paretorium import (
     ConceptSummary,
     Decision,
     DesignSpace,
@@ -18,7 +18,7 @@ try:
     import vl_convert as vl
     from pypdf import PdfReader
 
-    from systemeng.visualization import (
+    from paretorium.visualization import (
         DecisionColor,
         Figure,
         Report,

@@ -4,13 +4,13 @@ import tempfile
 import unittest
 from pathlib import Path
 
+from paretorium import summarize
 from studies.example_backup import study
-from systemeng import summarize
 
 try:
     import altair as alt
 
-    from systemeng.visualization import (
+    from paretorium.visualization import (
         Column,
         Table,
         Theme,

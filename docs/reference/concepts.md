@@ -1,15 +1,15 @@
 # Concepts and decisions
 
-For why these objects exist and how they fit into a study, see [Concepts](../concepts.md). The declarations below are public imports from `systemeng`.
+For why these objects exist and how they fit into a study, see [Concepts](../concepts.md). The declarations below are public imports from `paretorium`.
 
-::: systemeng.DesignSpace
+::: paretorium.DesignSpace
 
-::: systemeng.Decision
+::: paretorium.Decision
 
-::: systemeng.Option
+::: paretorium.Option
 
-::: systemeng.Concept
+::: paretorium.Concept
 
-::: systemeng.CompatibilityRule
+::: paretorium.CompatibilityRule
 
-::: systemeng.Candidate
+::: paretorium.Candidate

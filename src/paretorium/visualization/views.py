@@ -55,7 +55,7 @@ def tradespace(
     """Compose concept dots, optional p05–p95 bars, and a two-metric front.
 
     Args:
-        summaries: Concept summaries, as returned by `systemeng.summarize`.
+        summaries: Concept summaries, as returned by `paretorium.summarize`.
         scenario: Scenario ID to plot. Results from other scenarios are ignored.
         x: Quantity on the horizontal axis, declared as an objective.
         y: Distinct quantity on the vertical axis, declared as an objective.
@@ -311,7 +311,7 @@ def tradespace_table(
     """Tabulate the same concept comparison as `tradespace`.
 
     Args:
-        summaries: Concept summaries, as returned by `systemeng.summarize`.
+        summaries: Concept summaries, as returned by `paretorium.summarize`.
         scenario: Scenario ID to tabulate.
         x: Objective metric used on the horizontal axis of the chart.
         y: Distinct objective metric used on the vertical axis of the chart.

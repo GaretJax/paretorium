@@ -3,16 +3,22 @@ requires = ["uv_build>=0.9.7,<0.10"]
 build-backend = "uv_build"
 
 [project]
-name = "systemeng"
+name = "paretorium"
 version = "0.1.0"
 description = "Author and run modular systems engineering trade studies"
 readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
 requires-python = ">=3.13"
 dependencies = []
 
+[project.urls]
+Documentation = "https://paretorium.stoppani.name/"
+Source = "https://github.com/GaretJax/paretorium"
+
 [project.optional-dependencies]
 excel = ["openpyxl>=3.1,<4"]
-notebook = ["systemeng[visualization]", "ipython>=8,<10"]
+notebook = ["paretorium[visualization]", "ipython>=8,<10"]
 propulsion = ["scipy>=1.16.3,<2"]
 visualization = [
     "altair>=5,<7",

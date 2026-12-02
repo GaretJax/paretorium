@@ -19,7 +19,7 @@ def load_study(reference: str) -> Study:
         raise ValueError("Specify a Python module or module:attribute")
     study = getattr(importlib.import_module(module), attr or "study")
     if not isinstance(study, Study):
-        raise TypeError(f"{reference!r} does not refer to a systemeng.Study")
+        raise TypeError(f"{reference!r} does not refer to a paretorium.Study")
     return study
 
 
@@ -199,7 +199,7 @@ def main() -> None:
         TypeError,
         EvaluationError,
     ) as exc:
-        parser.exit(2, f"systemeng: {exc}\n")
+        parser.exit(2, f"paretorium: {exc}\n")
 
 
 if __name__ == "__main__":

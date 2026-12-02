@@ -11,7 +11,7 @@ try:
     import altair as alt
     import IPython.display  # noqa: F401 - skip tests without the notebook extra
 
-    from systemeng.visualization import (
+    from paretorium.visualization import (
         Column,
         Figure,
         Report,

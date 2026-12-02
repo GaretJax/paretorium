@@ -5,7 +5,7 @@ All numbers are illustrative, not equipment specifications.
 
 from collections.abc import Mapping
 
-from systemeng import (
+from paretorium import (
     CompatibilityRule,
     Concept,
     Decision,
@@ -55,8 +55,9 @@ study = Study(
         rules=(
             CompatibilityRule(
                 "charger_rating",
-                lambda c: c["battery"] != "large"
-                or c["charger"] == "regulated",
+                lambda c: (
+                    c["battery"] != "large" or c["charger"] == "regulated"
+                ),
                 "The basic charger is not rated for the large battery.",
             ),
         ),

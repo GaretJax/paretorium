@@ -8,7 +8,7 @@ table retains numeric values and specifies how to display them.
 ```python
 from pathlib import Path
 
-from systemeng.visualization import (
+from paretorium.visualization import (
     Figure,
     Report,
     Section,
@@ -84,7 +84,7 @@ shorter report, or publish it as a standalone chart:
 from pathlib import Path
 
 from studies.example_backup import study
-from systemeng.visualization import export_chart, parameter_distribution
+from paretorium.visualization import export_chart, parameter_distribution
 
 load = next(parameter for parameter in study.parameters if parameter.id == "load_w")
 figure = parameter_distribution(load, scenarios=study.scenarios)

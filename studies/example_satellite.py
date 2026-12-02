@@ -5,7 +5,7 @@ Options and equations are illustrative and independent of coursework data.
 
 from collections.abc import Mapping
 
-from systemeng import (
+from paretorium import (
     Beta,
     CompatibilityRule,
     Concept,
@@ -24,7 +24,7 @@ from systemeng import (
     Triangular,
     Uniform,
 )
-from systemeng.utility import LinearUtility, PchipUtility
+from paretorium.utility import LinearUtility, PchipUtility
 
 _MIN_DELIVERED_AREA = 3_000
 

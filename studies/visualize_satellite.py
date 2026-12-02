@@ -4,7 +4,7 @@ import argparse
 from dataclasses import replace
 from pathlib import Path
 
-from systemeng import (
+from paretorium import (
     Concept,
     ConceptSummary,
     EvaluationResult,
@@ -12,7 +12,7 @@ from systemeng import (
     architectural_importance,
     summarize,
 )
-from systemeng.visualization import (
+from paretorium.visualization import (
     DEFAULT_THEME,
     DecisionColor,
     Figure,

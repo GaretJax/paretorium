@@ -1,13 +1,13 @@
 # Studies and scenarios
 
-Public imports from `systemeng`.
+Public imports from `paretorium`.
 
-::: systemeng.Study
+::: paretorium.Study
 
-::: systemeng.Scenario
+::: paretorium.Scenario
 
-::: systemeng.EvaluationResult
+::: paretorium.EvaluationResult
 
-::: systemeng.RunResult
+::: paretorium.RunResult
 
-::: systemeng.EvaluationError
+::: paretorium.EvaluationError

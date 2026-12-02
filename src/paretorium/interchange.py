@@ -288,7 +288,7 @@ def export_importance_xlsx(
         if exc.name != "openpyxl":
             raise
         raise ImportError(
-            "Excel export requires the systemeng[excel] extra"
+            "Excel export requires the paretorium[excel] extra"
         ) from exc
 
     from openpyxl.utils import get_column_letter

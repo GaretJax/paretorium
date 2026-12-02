@@ -1,13 +1,13 @@
 # Authoring a study
 
-The public API is imported from `systemeng`. The interface follows the EM.413 pattern: combine discrete options into a concept, evaluate the concept in a scenario using a sample of parameters, and keep the resulting metrics and draws. The framework does not carry over the spacecraft models, two-axis performance/cost restriction, or global random state.
+The public API is imported from `paretorium`. The interface follows the EM.413 pattern: combine discrete options into a concept, evaluate the concept in a scenario using a sample of parameters, and keep the resulting metrics and draws. The framework does not carry over the spacecraft models, two-axis performance/cost restriction, or global random state.
 
 ## Define a study
 
 To define a new study, create `studies/my_study.py` in this checkout. For a guided first run, start with the [tutorial](example.md). Use this minimal module as a template:
 
 ```python
-from systemeng import Metric, Model, Parameter, Port, Study, Triangular
+from paretorium import Metric, Model, Parameter, Port, Study, Triangular
 
 
 def energy(concept, inputs):
@@ -33,8 +33,8 @@ study = Study(
 ```
 
 ```bash
-uv run --locked python -m systemeng studies.my_study --check
-uv run --locked python -m systemeng studies.my_study --samples 100 --seed 42
+uv run --locked python -m paretorium studies.my_study --check
+uv run --locked python -m paretorium studies.my_study --samples 100 --seed 42
 ```
 
 No decisions produces one `baseline` concept; no declared scenarios uses one `baseline` scenario. Use `module:attribute` if the exported object is not named `study`. Only run modules you trust: loading a module executes its Python code.
@@ -61,8 +61,8 @@ value. The runner does not call the curve automatically or treat its
 anchors as feasibility limits.
 
 ```python
-from systemeng import Metric, Model
-from systemeng.utility import LinearUtility, PchipUtility
+from paretorium import Metric, Model
+from paretorium.utility import LinearUtility, PchipUtility
 
 coverage_curve = LinearUtility(zero_at=3_000, one_at=15_000)
 margin_curve = PchipUtility(
@@ -93,7 +93,7 @@ The two settings are declared separately.
 The built-in curves hold their endpoint scores beyond the anchors.
 For a decreasing linear curve, put `one_at` below `zero_at`.
 The example uses
-[`PchipUtility`](reference/models.md#systemeng.utility.PchipUtility) to
+[`PchipUtility`](reference/models.md#paretorium.utility.PchipUtility) to
 smooth the power-margin curve while preserving anchor scores and
 monotone segments without overshooting. For straight segments between
 the same anchors, use `PiecewiseLinearUtility` with the same `points`
@@ -111,13 +111,13 @@ objective, mark the score metric `objective="max"` in that comparison.
 
 ### Combine utilities with a geometric mean
 
-Use a [weighted geometric mean](reference/models.md#systemeng.utility.weighted_geometric_mean)
+Use a [weighted geometric mean](reference/models.md#paretorium.utility.weighted_geometric_mean)
 instead of the weighted sum when a low score on one attribute should
 pull the overall score down more. In the model above, you could pass
 this function as `evaluate`:
 
 ```python
-from systemeng.utility import weighted_geometric_mean
+from paretorium.utility import weighted_geometric_mean
 
 def evaluate_operations(_, values):
     return {
@@ -138,11 +138,11 @@ itself violate a hard limit.
 CLI JSON contains evaluated scores, not the Python curve callbacks.
 Keep the study source with the results. See the
 [satellite example](satellite.md) for two MAUs on the same run, and
-[`utility_curve()`](reference/visualization.md#systemeng.visualization.utility_curve)
+[`utility_curve()`](reference/visualization.md#paretorium.visualization.utility_curve)
 to inspect the SAU functions.
 
 ## Run and select results
 
-Use `--summary-only` to omit individual evaluations from the JSON file. Use `--statistic p95` or `--min-feasibility 0.95` to change the comparison policy. Keep your source revisions and seed with the output. For large runs, use [`Study.iter_records()`][systemeng.Study.iter_records] and stream records to your own store.
+Use `--summary-only` to omit individual evaluations from the JSON file. Use `--statistic p95` or `--min-feasibility 0.95` to change the comparison policy. Keep your source revisions and seed with the output. For large runs, use [`Study.iter_records()`][paretorium.Study.iter_records] and stream records to your own store.
 
 See [how evaluation works](evaluation.md) for how to interpret samples and frontiers, and the [API reference](reference/studies.md) for callable contracts.

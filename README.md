@@ -1,10 +1,14 @@
-# systemeng
+# Paretorium
 
 A Python framework for defining and evaluating your own architecture trade studies. You supply the choices, parameters, model equations, scenarios, and decision criteria; the framework assembles compatible concepts, resolves model dependencies, propagates uncertainty, and compares the results.
 
 ## Documentation
 
-The Zensical site is configured for `syseng.pearlfleet.net`. See [local build and deployment instructions](docs-deployment.md).
+Browse the [Paretorium documentation](https://paretorium.stoppani.name/),
+or start with the [workshop tutorial](docs/example.md) or the
+[Colab tutorial](docs/colab.md) in this repository. See
+[local build and deployment instructions](docs-deployment.md) to preview
+the site.
 
 ## Add a study
 
@@ -12,8 +16,8 @@ Copy [the workshop backup example](studies/example_backup.py) to `studies/my_stu
 
 ```bash
 uv sync --locked
-uv run --locked python -m systemeng studies.example_backup --check
-uv run --locked python -m systemeng studies.example_backup \
+uv run --locked python -m paretorium studies.example_backup --check
+uv run --locked python -m paretorium studies.example_backup \
   --samples 100 --seed 42 --summary-only --out runs/example-backup.json
 ```
 
@@ -47,9 +51,13 @@ to choose a view.
 ## Work in a notebook
 
 Install with `uv sync --locked --extra notebook` and use
-`systemeng.visualization.display_notebook` to show charts, sortable tables,
+`paretorium.visualization.display_notebook` to show charts, sortable tables,
 atlases, or whole reports in an output cell. Follow the
 [Colab speed–power tutorial](docs/colab.md) to build a small study step by step.
+
+## License
+
+Paretorium is distributed under the [MIT License](LICENSE).
 
 ## Tests
 

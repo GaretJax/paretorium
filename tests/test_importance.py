@@ -5,7 +5,7 @@ from dataclasses import replace
 from itertools import product
 from math import sqrt
 
-from systemeng import (
+from paretorium import (
     Concept,
     EvaluationResult,
     Metric,

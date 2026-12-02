@@ -5,14 +5,14 @@ from collections.abc import Callable
 from itertools import pairwise
 from typing import cast
 
-from studies import example_satellite as satellite
-from systemeng import Metric, Model, Parameter, Port, Study, summarize
-from systemeng.utility import (
+from paretorium import Metric, Model, Parameter, Port, Study, summarize
+from paretorium.utility import (
     LinearUtility,
     PchipUtility,
     PiecewiseLinearUtility,
     weighted_geometric_mean,
 )
+from studies import example_satellite as satellite
 
 
 class UtilityTest(unittest.TestCase):

@@ -1,4 +1,4 @@
-# systemeng backlog
+# paretorium backlog
 
 Open work from the coursework parity review and subsequent discussions.
 Items in **Parked** are recorded for later, not queued for the next pass.
@@ -19,10 +19,10 @@ Items in **Parked** are recorded for later, not queued for the next pass.
 
 ## Utility and uncertainty
 
-- [x] **Shape-preserving cubic SAU curve.** `systemeng.utility.PchipUtility`
+- [x] **Shape-preserving cubic SAU curve.** `paretorium.utility.PchipUtility`
   is available alongside the linear and piecewise-linear curves.
 - [x] **Weighted geometric mean helper.** Use
-  `systemeng.utility.weighted_geometric_mean()` inside ordinary MAU models.
+  `paretorium.utility.weighted_geometric_mean()` inside ordinary MAU models.
 - [ ] **Realized input draws.** Plot sampled parameter values from evaluations
   by scenario and selected design, separately from the declared assumptions.
 - [ ] **Extend the parameter atlas.** Add binomial probability-mass plots and

@@ -10,8 +10,7 @@ from dataclasses import replace
 from importlib.util import find_spec
 from pathlib import Path
 
-from studies.example_backup import study
-from systemeng import (
+from paretorium import (
     Concept,
     EvaluationResult,
     Metric,
@@ -19,7 +18,8 @@ from systemeng import (
     Port,
     architectural_importance,
 )
-from systemeng.interchange import export_importance_xlsx, export_run_csv
+from paretorium.interchange import export_importance_xlsx, export_run_csv
+from studies.example_backup import study
 
 
 def _csv(path: Path) -> list[dict[str, str]]:
@@ -32,7 +32,7 @@ class CsvExportTest(unittest.TestCase):
         args = [
             sys.executable,
             "-m",
-            "systemeng",
+            "paretorium",
             "studies.example_backup",
             "--samples",
             "3",
