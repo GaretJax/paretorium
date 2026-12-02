@@ -8,8 +8,16 @@ strict = true
 
 nav = [
   { "Home" = "index.md" },
-  { "Authoring a study" = "authoring.md" },
-  { "Workshop backup example" = "example.md" },
+  { "Tutorials" = [{ "Run your first trade study" = "example.md" }] },
+  { "How-to guides" = [{ "Author a study" = "authoring.md" }] },
+  { "API reference" = [
+    { "Studies and scenarios" = "reference/studies.md" },
+    { "Concepts and decisions" = "reference/concepts.md" },
+    { "Parameters and uncertainty" = "reference/parameters.md" },
+    { "Models and metrics" = "reference/models.md" },
+    { "Analysis" = "reference/analysis.md" },
+  ] },
+  { "Explanation" = [{ "How evaluation works" = "evaluation.md" }] },
 ]
 
 [project.theme]
@@ -17,3 +25,14 @@ features = ["content.code.copy", "navigation.top"]
 
 [project.markdown_extensions.pymdownx.snippets]
 check_paths = true
+
+[project.plugins.mkdocstrings.handlers.python]
+paths = ["src"]
+
+[project.plugins.mkdocstrings.handlers.python.options]
+allow_inspection = false
+docstring_style = "google"
+heading_level = 2
+show_root_heading = true
+show_source = false
+show_signature_annotations = true

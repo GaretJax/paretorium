@@ -31,6 +31,8 @@ def require_unique(items: Iterable[Identified], kind: str) -> None:
 
 @dataclass(frozen=True)
 class Option:
+    """One selectable alternative within a decision. The ID, not the name, identifies it in a concept."""
+
     id: str
     name: str = ""
     source: str = ""
@@ -38,6 +40,8 @@ class Option:
 
 @dataclass(frozen=True)
 class Decision:
+    """A discrete architectural choice with one or more options."""
+
     id: str
     options: tuple[Option, ...]
     name: str = ""
@@ -52,6 +56,8 @@ class Decision:
 
 @dataclass(frozen=True)
 class Concept:
+    """An immutable mapping from decision IDs to selected option IDs."""
+
     choices: Mapping[str, str] = field(default_factory=dict)
 
     def __post_init__(self) -> None:
@@ -80,6 +86,8 @@ class Concept:
 
 @dataclass(frozen=True)
 class CompatibilityRule:
+    """A static screening rule. Its check returns true for allowed concepts; its reason describes rejection."""
+
     id: str
     check: Callable[[Concept], bool]
     reason: str
@@ -92,6 +100,8 @@ class CompatibilityRule:
 
 @dataclass(frozen=True)
 class Candidate:
+    """A screened concept and the rules it violated."""
+
     concept: Concept
     rejected_by: tuple[CompatibilityRule, ...]
 
@@ -102,6 +112,8 @@ class Candidate:
 
 @dataclass(frozen=True)
 class DesignSpace:
+    """A catalog of decisions and rules that enumerates and screens their Cartesian product."""
+
     decisions: tuple[Decision, ...] = ()
     rules: tuple[CompatibilityRule, ...] = ()
 

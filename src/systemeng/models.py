@@ -11,6 +11,8 @@ from .parameters import finite_number, require_units
 
 @dataclass(frozen=True)
 class Port:
+    """A named numeric input or output with an exact-match unit string. Use `1` for dimensionless quantities."""
+
     id: str
     units: str
 
@@ -26,6 +28,8 @@ type ModelFunction = Callable[
 
 @dataclass(frozen=True)
 class Model:
+    """A callable with declared input and output ports. The optional `when` selector activates it only for matching concepts."""
+
     id: str
     inputs: tuple[Port, ...]
     outputs: tuple[Port, ...]
@@ -45,6 +49,8 @@ class Model:
 
 @dataclass(frozen=True)
 class Metric:
+    """A reported quantity with optional inclusive limits and a `min` or `max` objective."""
+
     id: str
     units: str
     objective: Literal["min", "max"] | None = None

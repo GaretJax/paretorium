@@ -30,6 +30,7 @@ def require_units(units: str) -> None:
 
 
 class Distribution(Protocol):
+    """Protocol for sampling a finite number using the supplied random generator."""
     def sample(self, rng: Random) -> float: ...
 
 
@@ -43,6 +44,8 @@ def validate_value(value: ParameterValue, label: str) -> None:
 
 @dataclass(frozen=True)
 class Uniform:
+    """Uniform distribution over finite bounds with `low < high`."""
+
     low: float
     high: float
 
@@ -55,6 +58,8 @@ class Uniform:
 
 @dataclass(frozen=True)
 class Triangular:
+    """Bounded distribution with a specified mode between its bounds."""
+
     low: float
     mode: float
     high: float
@@ -91,6 +96,8 @@ class Lognormal:
 
 @dataclass(frozen=True)
 class Discrete:
+    """Finite numeric outcomes with nonnegative probabilities summing to one."""
+
     values: tuple[float, ...]
     probabilities: tuple[float, ...]
 
@@ -114,6 +121,8 @@ class Discrete:
 
 @dataclass(frozen=True)
 class Beta:
+    """Beta distribution with positive shape parameters, scaled to the specified bounds."""
+
     alpha: float
     beta: float
     low: float = 0
@@ -138,6 +147,8 @@ class Beta:
 
 @dataclass(frozen=True)
 class Binomial:
+    """Number of successes in `n` trials with success probability `p`."""
+
     n: int
     p: float
 
@@ -177,6 +188,8 @@ class ParameterCase:
 
 @dataclass(frozen=True)
 class Parameter:
+    """A named, unit-bearing constant or distribution with optional concept-specific cases."""
+
     id: str
     name: str
     units: str

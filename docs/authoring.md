@@ -2,9 +2,9 @@
 
 The public API is imported from `systemeng`. The interface follows the EM.413 pattern: combine discrete options into a concept, evaluate the concept in a scenario using a sample of parameters, and keep the resulting metrics and draws. The framework does not carry over the spacecraft models, two-axis performance/cost restriction, or global random state.
 
-## Smallest complete study
+## Define a study
 
-Create `studies/my_study.py` in this checkout:
+To define a new study, create `studies/my_study.py` in this checkout. For a guided first run, start with the [tutorial](example.md). Use this minimal module as a template:
 
 ```python
 from systemeng import Metric, Model, Parameter, Port, Study, Triangular
@@ -53,12 +53,8 @@ No decisions produces one `baseline` concept; no declared scenarios uses one `ba
 
 Models can consume parameters or earlier model outputs by ID. The runner checks for missing producers, duplicate producers, unit mismatches, and cycles, and orders the active models. Names and units must match exactly; use `"1"` for dimensionless values. No implicit conversion or coupled feedback solving is performed. A model receives only its declared inputs, not the rest of the study state, and must return all and only its declared outputs. Put conversions and any bounded solver inside a model with explicit contracts. Add a model or alternate implementation by changing your study module, not the runner.
 
-## Uncertainty and comparisons
+## Run and select results
 
-- Use a number for a constant. Built-ins are `Uniform`, `Triangular`, `Lognormal` (arithmetic mean and coefficient of variation), `Discrete`, scaled `Beta`, and `Binomial`. Custom distributions implement `sample(rng: random.Random)` and return a finite number.
-- Samples are reproducible for the same study, Python version, and seed, provided your functions use only their inputs and the supplied RNG. The stream for each parameter is keyed by seed, scenario ID, and sample index, so changing model order does not change a draw and concepts see paired draws for shared uncertainty. Different parameter IDs have independent streams; this is not a correlation model.
-- Every evaluation retains the inputs sampled, model outputs, metric values, and limit violations. Incompatible concepts retain their rule IDs and reasons and are not sampled. A bad output, missing input, or model exception is an error with context, not a failed limit. The framework does not silently replace or discard failed samples.
-- Summaries report mean and p05/p50/p95 by concept **within each scenario**. Feasibility rate is the fraction of samples meeting **all** declared limits. Pareto comparison uses only marked objectives and defaults to mean metrics for concepts with 100% sampled feasibility. `--statistic` and `--min-feasibility` change that comparison policy. Neither finite-sample feasibility nor a summary frontier is proof of reliability or robust dominance.
-- CLI JSON includes rejects, summaries, Pareto IDs, and, by default, the raw samples. Use `--summary-only` to omit raw samples from the file. The CLI and `Study.run()` collect in memory; for large studies use `Study.iter_records()` and batch or stream to your own store. Preserve the study code and input revisions along with the run output.
+Use `--summary-only` to omit individual evaluations from the JSON file. Use `--statistic p95` or `--min-feasibility 0.95` to change the comparison policy. Keep your source revisions and seed with the output. For large runs, use [`Study.iter_records()`][systemeng.Study.iter_records] and stream records to your own store.
 
-The [workshop example](example.md) exercises discrete choices, a compatibility exclusion, option-conditioned parameters, multiple scenarios, and three connected models.
+See [how evaluation works](evaluation.md) for how to interpret samples and frontiers, and the [API reference](reference/studies.md) for callable contracts.

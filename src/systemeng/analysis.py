@@ -18,6 +18,8 @@ type Statistic = Literal["mean", "p05", "p50", "p95"]
 
 @dataclass(frozen=True)
 class MetricSummary:
+    """Mean and interpolated 5th, 50th, and 95th percentiles for one metric."""
+
     mean: float
     p05: float
     p50: float
@@ -39,6 +41,8 @@ class MetricSummary:
 
 @dataclass(frozen=True)
 class ConceptSummary:
+    """Sample count, joint feasibility rate, and metric summaries for one concept in one scenario."""
+
     concept: Concept
     scenario_id: str
     samples: int

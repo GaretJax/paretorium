@@ -1,8 +1,30 @@
-# Workshop backup example
+# Run your first trade study
 
-This illustrative study compares battery and charger combinations for two outage durations. It combines a compatibility rule, an option-specific parameter, and three connected models. The numbers are illustrative, not equipment specifications.
+In this tutorial, you’ll compare battery and charger combinations for two workshop outage durations. You’ll validate the study and read its feasibility results.
 
-The example is maintained in `studies/example_backup.py`. In a checkout, copy it to `studies/my_study.py`, adapt the model functions and inputs, then run the steps in the [authoring guide](authoring.md).
+## 1. Validate the example
+
+From the checkout root, with Python 3.13 and `uv` installed:
+
+```bash
+uv sync --locked
+uv run --locked python -m systemeng studies.example_backup --check
+```
+
+Expect `Validated workshop_backup`. The runner checked the model inputs and dependencies for each compatible concept without drawing samples.
+
+## 2. Run the study
+
+```bash
+uv run --locked python -m systemeng studies.example_backup \
+  --samples 100 --seed 42 --summary-only --out runs/example-backup.json
+```
+
+Open `runs/example-backup.json`. Under `rejected`, find the large battery with the basic charger. Under `summaries`, find the three compatible concepts evaluated in each of the two outage scenarios. Compare the `feasibility_rate` for the small battery with the regulated charger between `short_outage` and `long_outage`: it meets the reserve limit in fewer long-outage samples.
+
+## 3. Find the declarations
+
+In the source below, find the `charger_rating` rule and the two `Scenario` declarations. They are where the rejection and the two durations came from. When you’re ready to write your own module, follow [Author a study](authoring.md).
 
 ```python
 --8<-- "studies/example_backup.py"

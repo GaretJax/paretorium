@@ -1,16 +1,12 @@
 # systemeng
 
-A Python framework for architecture trade studies. You supply the decisions, parameters, models, scenarios, and metrics. The framework assembles compatible concepts, resolves model dependencies, samples uncertainty, and compares the results.
+A Python framework for architecture trade studies. Define decisions, model dependencies, and uncertain inputs, then compare compatible concepts under explicit scenarios.
 
-## Get started
+| What you need | Where to start |
+| --- | --- |
+| Learn by running a complete study | [Tutorial: workshop backup](example.md) |
+| Define and run your own study | [How-to: author a study](authoring.md) |
+| Look up a class, function, or signature | [API reference](reference/studies.md) |
+| Understand sampling and comparison | [Explanation: how evaluation works](evaluation.md) |
 
-From the repository root, with Python 3.13 and `uv` installed:
-
-```bash
-uv sync --locked
-uv run --locked python -m systemeng studies.example_backup --check
-uv run --locked python -m systemeng studies.example_backup \
-  --samples 100 --seed 42 --summary-only --out runs/example-backup.json
-```
-
-Use the [authoring guide](authoring.md) to define your own study, or start with the [workshop backup example](example.md). Studies are regular Python modules: no registry, cloud service, or domain-specific code is required.
+The site follows [Divio’s four-part documentation system](https://docs.divio.com/documentation-system/).

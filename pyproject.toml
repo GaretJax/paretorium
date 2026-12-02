@@ -21,5 +21,6 @@ extraPaths = ["src"]
 
 [dependency-groups]
 docs = [
+    "mkdocstrings[python]>=1.0.8",
     "zensical>=0.1.4",
 ]

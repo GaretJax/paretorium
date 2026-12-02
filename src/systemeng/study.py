@@ -25,6 +25,8 @@ from .parameters import (
 
 @dataclass(frozen=True)
 class Scenario:
+    """Named operating conditions with overrides keyed by parameter ID. Overrides take precedence over concept-specific and base values."""
+
     id: str
     overrides: Mapping[str, ParameterValue] = field(default_factory=dict)
     name: str = ""
@@ -45,6 +47,8 @@ class EvaluationError(RuntimeError):
 
 @dataclass(frozen=True)
 class EvaluationResult:
+    """One concept–scenario evaluation. Includes parameter draws, model outputs, metric values, and the IDs of violated limits."""
+
     concept: Concept
     scenario_id: str
     sample_index: int
@@ -60,6 +64,8 @@ class EvaluationResult:
 
 @dataclass(frozen=True)
 class RunResult:
+    """Collected evaluations and compatibility rejections for one seeded run."""
+
     study_id: str
     seed: int
     samples: int
@@ -75,6 +81,8 @@ class _Plan:
 
 @dataclass(frozen=True)
 class Study:
+    """A complete trade-study definition. The runner validates each active model graph and evaluates compatible concepts across the declared scenarios."""
+
     id: str
     design_space: DesignSpace = field(default_factory=DesignSpace)
     parameters: tuple[Parameter, ...] = ()
@@ -239,6 +247,21 @@ class Study:
         seed: int = 0,
         sample: int = 0,
     ) -> EvaluationResult:
+        """Evaluate one compatible concept for one scenario and sample.
+
+        Args:
+            concept: Complete assignment of options to decisions.
+            scenario: Scenario ID. If omitted, use the first scenario.
+            seed: Integer seed for parameter sampling.
+            sample: Zero-based sample index.
+
+        Returns:
+            Parameter draws, outputs, metrics, and limit violations.
+
+        Raises:
+            ValueError: The concept, scenario, sample, or model wiring is invalid.
+            EvaluationError: A parameter draw or model evaluation failed.
+        """
         _validate_seed(seed)
         if type(sample) is not int or sample < 0:
             raise ValueError("sample must be a nonnegative integer")
