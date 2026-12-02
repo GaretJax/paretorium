@@ -1,6 +1,6 @@
 # Documentation deployment
 
-The Zensical source is in `docs/`. The output is `site/`, which the assets-only Cloudflare Worker serves at `https://systemeng.pearlfleet.net/`. Only `site/` is uploaded; study inputs and run artifacts are not published by this configuration.
+The Zensical source is in `docs/`. The output is `site/`, which the assets-only Cloudflare Worker serves at `https://syseng.pearlfleet.net/`. Only `site/` is uploaded; study inputs and run artifacts are not published by this configuration.
 
 From the repository root, with Python 3.13, `uv`, and Node.js 22 or newer:
 
@@ -37,8 +37,8 @@ The custom-domain binding in `wrangler.toml` lets Cloudflare provision DNS and T
 After deployment and certificate provisioning, verify:
 
 ```bash
-curl -fsSI https://systemeng.pearlfleet.net/
-curl -fsSI https://systemeng.pearlfleet.net/authoring/
+curl -fsSI https://syseng.pearlfleet.net/
+curl -fsSI https://syseng.pearlfleet.net/authoring/
 ```
 
 If you choose a different hostname, update both `site_url` in `zensical.toml` and the route pattern in `wrangler.toml` before deploying.

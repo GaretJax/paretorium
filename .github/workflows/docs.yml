@@ -32,7 +32,7 @@ jobs:
     runs-on: ubuntu-latest
     environment:
       name: docs-production
-      url: https://systemeng.pearlfleet.net/
+      url: https://syseng.pearlfleet.net/
     concurrency:
       group: systemeng-docs-production
       cancel-in-progress: false

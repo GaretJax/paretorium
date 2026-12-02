@@ -1,7 +1,7 @@
 [project]
 site_name = "systemeng"
 site_description = "Author and run modular systems engineering trade studies."
-site_url = "https://systemeng.pearlfleet.net/"
+site_url = "https://syseng.pearlfleet.net/"
 docs_dir = "docs"
 site_dir = "site"
 strict = true

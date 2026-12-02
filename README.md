@@ -4,7 +4,7 @@ A Python framework for defining and evaluating your own architecture trade studi
 
 ## Documentation
 
-The Zensical site is configured for `systemeng.pearlfleet.net`. See [local build and deployment instructions](docs-deployment.md).
+The Zensical site is configured for `syseng.pearlfleet.net`. See [local build and deployment instructions](docs-deployment.md).
 
 ## Add a study
 
