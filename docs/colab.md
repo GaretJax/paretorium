@@ -14,25 +14,23 @@ study workflow, not how to predict or size the real PEARL vehicle.
 2. Open [Google Colab](https://colab.research.google.com/), choose
    **File → Upload notebook**, and select that file. Connect to a CPU
    runtime with **Python 3.13 or newer**.
-3. From a checkout with notebook support, build the framework wheel on
-   your own machine:
+3. Run the notebook's first cell. It installs the tutorial's pinned
+   version from PyPI:
 
-   ```bash
-   uv build --wheel --out-dir runs/colab-wheel
+   ```python
+   %pip install "paretorium[notebook]==0.1.0"
    ```
 
-4. Upload the resulting `paretorium-…-py3-none-any.whl` in Colab's **Files**
-   sidebar. Leave it in the notebook's working directory (`/content` by
-   default). Run the notebook's install cell to install the wheel and its
-   `notebook` extra. No GitHub credentials are needed in Colab. Upload only
-   the package and the teaching notebook, not private study inputs.
+When Colab resets the runtime, rerun the install cell. No wheel upload,
+repository checkout, or GitHub credentials are needed.
 
-When Colab resets the runtime, upload the wheel and rerun the install cell.
-If you prefer local Jupyter, run the following from the checkout and skip the
-notebook's install cell:
+For local Jupyter, use a Python 3.13+ virtual environment and run
+these commands from the folder containing the downloaded notebook.
+Then skip its install cell:
 
 ```bash
-uv run --locked --extra notebook --with jupyterlab jupyter lab docs/downloads/pearl-speed-power.ipynb
+python -m pip install "paretorium[notebook]==0.1.0" jupyterlab
+python -m jupyter lab pearl-speed-power.ipynb
 ```
 
 ## 2. Build up the study
@@ -85,7 +83,7 @@ atlas `Section`, or `Report`. The output uses a bundled Vega runtime, so it
 needs neither a CDN nor an export file for inline data. It keeps the
 interactions defined by the view; for example, only charts with decision
 color switching have a **Color by** control. Increase `height=` for taller
-figures. For regular notebook use, install with `uv sync --locked --extra notebook`.
+figures. See [Install Paretorium](install.md) for the other optional features.
 
 If an output appears blank when reopening a notebook, rerun its cell in a
 connected runtime. Some notebook viewers don't execute interactive HTML from

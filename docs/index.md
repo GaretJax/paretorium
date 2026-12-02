@@ -4,6 +4,7 @@ A Python framework for architecture trade studies. Define decisions, model depen
 
 | What you need | Where to start |
 | --- | --- |
+| Install from PyPI and download examples | [Install Paretorium](install.md) |
 | Learn by running a complete study | [Tutorial: workshop backup](example.md) |
 | Define and run your own study | [How-to: author a study](authoring.md) |
 | Build your first chart and report | [Tutorial: create your first tradespace](visualization-tutorial.md) |

@@ -6,13 +6,14 @@ You don't need to write a model or know Altair for this tutorial.
 
 ## 1. Run and summarize the workshop study
 
-From the repository root, with Python 3.13+ and `uv` installed:
+Follow the [installation guide](install.md) to set up Python and get the
+examples. In the folder containing `studies/`, install the visualization extra:
 
 ```bash
-uv sync --locked --extra visualization
+python -m pip install "paretorium[visualization]"
 ```
 
-Create a file called `first_visualization.py` in the repository root. Add
+Create `first_visualization.py` in the same folder. Add
 these lines to run 100 draws per design and scenario with a fixed seed:
 
 ```python
@@ -68,7 +69,7 @@ export_chart(chart, output, name="tradespace")
 Run the script:
 
 ```bash
-uv run --locked --extra visualization python first_visualization.py
+python first_visualization.py
 ```
 
 Open `runs/first-visualization/tradespace.html`. You should see three dots,

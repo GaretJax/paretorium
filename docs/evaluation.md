@@ -29,10 +29,11 @@ keys) and `design_ids_by_scenario` (short IDs).
 ## Export a run as CSV
 
 JSON remains the default. For spreadsheets or tabular tools, write a
-bundle of UTF-8 CSV files to a new or empty directory:
+bundle of UTF-8 CSV files to a new or empty directory. This example uses
+the [downloadable workshop study](install.md#download-the-examples):
 
 ```bash
-uv run --locked python -m paretorium studies.example_backup \
+python -m paretorium studies.example_backup \
   --samples 100 --seed 42 --format csv --out runs/backup-csv
 ```
 
@@ -90,7 +91,7 @@ descriptive measures, not causal attributions or shares that must sum to
 Pass the result to
 [`architectural_importance_section()`](reference/visualization.md#paretorium.visualization.architectural_importance_section)
 to add the three tables to an HTML or PDF report. For a workbook,
-install the optional `excel` extra (`uv sync --locked --extra excel`)
+install the optional `excel` extra (`python -m pip install "paretorium[excel]"`)
 and export the same analysis:
 
 ```python

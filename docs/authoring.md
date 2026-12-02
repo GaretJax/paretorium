@@ -4,7 +4,9 @@ The public API is imported from `paretorium`. The interface follows the EM.413 p
 
 ## Define a study
 
-To define a new study, create `studies/my_study.py` in this checkout. For a guided first run, start with the [tutorial](example.md). Use this minimal module as a template:
+[Install Paretorium](install.md), then create `studies/my_study.py` in
+your project folder. For a guided first run, start with the
+[tutorial](example.md). Use this minimal module as a template:
 
 ```python
 from paretorium import Metric, Model, Parameter, Port, Study, Triangular
@@ -33,8 +35,8 @@ study = Study(
 ```
 
 ```bash
-uv run --locked python -m paretorium studies.my_study --check
-uv run --locked python -m paretorium studies.my_study --samples 100 --seed 42
+python -m paretorium studies.my_study --check
+python -m paretorium studies.my_study --samples 100 --seed 42
 ```
 
 No decisions produces one `baseline` concept; no declared scenarios uses one `baseline` scenario. Use `module:attribute` if the exported object is not named `study`. Only run modules you trust: loading a module executes its Python code.

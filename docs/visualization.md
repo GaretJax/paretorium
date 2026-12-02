@@ -1,10 +1,13 @@
 # Plot a tradespace
 
 Use the optional visualization package to turn concept summaries into an
-interactive chart or a static figure. From a checkout, run the workshop example:
+interactive chart or a static figure. Get the
+[downloadable examples](install.md#download-the-examples), then run
+these commands from the folder containing `studies/`:
 
 ```bash
-uv run --locked --extra visualization python -m studies.visualize_backup
+python -m pip install "paretorium[visualization]"
+python -m studies.visualize_backup
 ```
 
 Open `runs/workshop-visualization/tradespace.html` to see an interactive chart
@@ -68,8 +71,9 @@ percentages into strings.
 Pass the `(x, y)` pairs you want to compare, in reading order. In this
 satellite example, both panels put mission cost on the same horizontal
 scale. Both utility scores use the full 0–1 range, so their vertical
-positions are directly comparable. Run this example from the checkout;
-it starts a separate study from the workshop example above.
+positions are directly comparable. The satellite module comes from the
+same examples download, but it starts a separate study from the workshop
+example above.
 
 ```python
 from dataclasses import replace

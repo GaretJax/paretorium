@@ -6,10 +6,12 @@ illustrative; they are not mission design guidance or coursework data.
 If you haven't built a chart yet, start with
 [Create your first tradespace](visualization-tutorial.md).
 
-From a checkout, run:
+Get the [downloadable examples](install.md#download-the-examples), then
+run these commands from the folder containing `studies/`:
 
 ```bash
-uv run --locked --extra visualization python -m studies.visualize_satellite
+python -m pip install "paretorium[visualization]"
+python -m studies.visualize_satellite
 ```
 
 Open `runs/satellite-review/report.html` in a browser, then open

@@ -1,7 +1,7 @@
 # Visualization
 
 Public imports from `paretorium.visualization`. Install with
-`uv sync --locked --extra visualization`. Start with
+`python -m pip install "paretorium[visualization]"`. Start with
 [Create your first tradespace](../visualization-tutorial.md), or see
 [How visualization is organized](../visualization-concepts.md) to choose a view.
 
@@ -128,7 +128,7 @@ publish a report. `export_chart()` instead exports a standalone chart.
 
 ## Interactive notebook display
 
-Install with `uv sync --locked --extra notebook`. See the
+Install with `python -m pip install "paretorium[notebook]"`. See the
 [Colab tutorial](../colab.md) for a walkthrough. The same function works
 in Jupyter and other IPython notebook frontends that allow scripted HTML.
 

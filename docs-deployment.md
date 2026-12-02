@@ -1,7 +1,9 @@
 # Documentation deployment
 
 The Zensical source is in `docs/`. Only the generated `site/` directory is
-uploaded to the assets-only Cloudflare Worker, not study inputs or run artifacts.
+uploaded to the assets-only Cloudflare Worker. The build packages the public
+synthetic examples for download; it does not include private study inputs
+or run artifacts.
 The site URL is set in `zensical.toml`; the matching custom domain is set in
 `wrangler.toml`.
 
@@ -12,7 +14,9 @@ npm ci
 npm run docs:check
 ```
 
-`docs:check` builds in strict mode and runs a Wrangler deployment dry run. For local editing, run `uv run --locked --group docs zensical serve`. To test the Workers static routing locally, run `npm run docs:preview`.
+`docs:check` builds in strict mode and runs a Wrangler deployment dry run.
+For local editing, run `npm run docs:serve`. To test the Workers static
+routing locally, run `npm run docs:preview`.
 
 ## Publish automatically from GitHub
 

@@ -2,6 +2,19 @@
 
 A Python framework for defining and evaluating your own architecture trade studies. You supply the choices, parameters, model equations, scenarios, and decision criteria; the framework assembles compatible concepts, resolves model dependencies, propagates uncertainty, and compares the results.
 
+## Install
+
+Requires Python 3.13+. In a virtual environment:
+
+```bash
+python -m pip install paretorium
+```
+
+Use `paretorium[visualization]` for charts and reports, or
+`paretorium[notebook]` for Jupyter and Colab. See the
+[installation guide](https://paretorium.stoppani.name/install/) for the
+extras and downloadable examples.
+
 ## Documentation
 
 Browse the [Paretorium documentation](https://paretorium.stoppani.name/),
@@ -12,16 +25,21 @@ the site.
 
 ## Add a study
 
-Copy [the workshop backup example](studies/example_backup.py) to `studies/my_study.py` and replace its input definitions and equations. Your module can live anywhere Python can import it. It only needs to expose a `Study` object; there is no registry to edit.
+With Paretorium installed, run from a folder containing the
+[downloaded examples](https://paretorium.stoppani.name/install/#download-the-examples)
+or from the repository root:
 
 ```bash
-uv sync --locked
-uv run --locked python -m paretorium studies.example_backup --check
-uv run --locked python -m paretorium studies.example_backup \
+python -m paretorium studies.example_backup --check
+python -m paretorium studies.example_backup \
   --samples 100 --seed 42 --summary-only --out runs/example-backup.json
 ```
 
-Replace `studies.example_backup` with `studies.my_study` to run your own. The same API works from Python: import your `study` and call `study.run(samples=100, seed=42)`.
+Copy `studies/example_backup.py` to `studies/my_study.py` and replace
+its assumptions and equations. Run `studies.my_study` in place of
+`studies.example_backup`. Your module can live anywhere Python can
+import it and expose a `Study` object; there is no registry to edit.
+You can also import your `study` and call `study.run(samples=100, seed=42)`.
 
 See the [study authoring guide](docs/authoring.md) for the interfaces, units, assumptions, and output semantics. The core is independent of PEARL, Google, and the course workbooks, and has no third-party runtime dependencies on Python 3.13+.
 
@@ -39,8 +57,9 @@ tradespaces and tables, a parameter atlas, and interactive HTML and PDF
 report publishers. Generate the workshop or synthetic satellite review:
 
 ```bash
-uv run --locked --extra visualization python -m studies.visualize_backup
-uv run --locked --extra visualization python -m studies.visualize_satellite
+python -m pip install "paretorium[visualization]"
+python -m studies.visualize_backup
+python -m studies.visualize_satellite
 ```
 
 Reports go under `runs/workshop-visualization/` and `runs/satellite-review/`.
@@ -50,7 +69,7 @@ to choose a view.
 
 ## Work in a notebook
 
-Install with `uv sync --locked --extra notebook` and use
+Install with `python -m pip install "paretorium[notebook]"` and use
 `paretorium.visualization.display_notebook` to show charts, sortable tables,
 atlases, or whole reports in an output cell. Follow the
 [Colab speed–power tutorial](docs/colab.md) to build a small study step by step.
@@ -61,6 +80,8 @@ Paretorium is distributed under the [MIT License](LICENSE). See the
 [release guide](publishing.md) for the PyPI Trusted Publishing setup.
 
 ## Tests
+
+From the source checkout, use the lockfile for reproducible tests:
 
 ```bash
 uv run --locked python -m unittest discover -s tests -p test_framework.py -v

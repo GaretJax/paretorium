@@ -14,5 +14,6 @@ __pycache__/
 
 # Documentation build and local Workers tooling
 /site/
+/docs/downloads/paretorium-examples.zip
 /node_modules/
 /.wrangler/

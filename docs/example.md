@@ -4,11 +4,11 @@ In this tutorial, you’ll compare battery and charger combinations for two work
 
 ## 1. Validate the example
 
-From the checkout root, with Python 3.13 and `uv` installed:
+[Install Paretorium and download the examples](install.md). Run the
+following from the folder containing `studies/`:
 
 ```bash
-uv sync --locked
-uv run --locked python -m paretorium studies.example_backup --check
+python -m paretorium studies.example_backup --check
 ```
 
 Expect `Validated workshop_backup`. The runner checked the model inputs and dependencies for each compatible concept without drawing samples.
@@ -16,7 +16,7 @@ Expect `Validated workshop_backup`. The runner checked the model inputs and depe
 ## 2. Run the study
 
 ```bash
-uv run --locked python -m paretorium studies.example_backup \
+python -m paretorium studies.example_backup \
   --samples 100 --seed 42 --summary-only --out runs/example-backup.json
 ```
 

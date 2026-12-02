@@ -4,7 +4,7 @@
 comparing its designs, and publishing the results. It works with the same
 study objects and results as the core framework. It does not run models,
 resample inputs, or change a study's objectives. Install it with
-`uv sync --locked --extra visualization`.
+`python -m pip install "paretorium[visualization]"`.
 
 ## Choose a view based on the question
 
