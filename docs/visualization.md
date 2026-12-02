@@ -15,13 +15,18 @@ and parameter atlas; see [Publish a study report](reports.md).
 
 ## Make a tradespace from your own results
 
+The snippet uses the workshop study to produce a `RunResult`. To plot your
+own run, substitute your `study` and `result` and select its metric IDs
+and scenario.
+
 ```python
 from pathlib import Path
 
+from studies.example_backup import study
 from systemeng import summarize
 from systemeng.visualization import export_chart, tradespace, tradespace_table
 
-# result is a RunResult; study is the Study that produced it.
+result = study.run(samples=100, seed=42)
 summaries = summarize(result.evaluations)
 metrics = {metric.id: metric for metric in study.metrics}
 comparison = dict(
@@ -35,7 +40,7 @@ comparison = dict(
 
 chart = tradespace(summaries, **comparison)
 table = tradespace_table(summaries, **comparison)
-export_chart(chart, Path("runs/workshop-visualization"), name="tradespace")
+export_chart(chart, Path("runs/workshop-comparison"), name="tradespace")
 ```
 
 The dots show medians by default. Uncertainty bars are hidden unless you
@@ -63,12 +68,20 @@ percentages into strings.
 Pass the `(x, y)` pairs you want to compare, in reading order. In this
 satellite example, both panels put mission cost on the same horizontal
 scale. Both utility scores use the full 0–1 range, so their vertical
-positions are directly comparable.
+positions are directly comparable. Run this example from the checkout;
+it starts a separate study from the workshop example above.
 
 ```python
 from dataclasses import replace
+from pathlib import Path
 
-from systemeng.visualization import comparison_grid
+from studies.example_satellite import study
+from systemeng import summarize
+from systemeng.visualization import comparison_grid, export_chart
+
+result = study.run(samples=128, seed=42)
+summaries = summarize(result.evaluations)
+metrics = {metric.id: metric for metric in study.metrics}
 
 science = replace(metrics["science_value"], objective="max")
 operations = replace(metrics["operations_value"], objective="max")
@@ -83,7 +96,13 @@ grid = comparison_grid(
     label_designs=("D-035", "D-071"),
     domains={science.id: (0, 1), operations.id: (0, 1)},
 )
+export_chart(grid, Path("runs/grid-example"), name="cost-utility")
 ```
+
+![Two cost–utility panels with shared scales. D-035 and D-071 have similar science scores, but D-071 scores higher on operations.](images/visualization/cost-utility-grid.svg)
+
+*The two labeled designs stay at the same cost in both panels. Their
+vertical separation changes when the utility model changes.*
 
 Each panel computes its own two-objective front. Setting a direction on
 an axis metric here does not change the study objectives. Color and point
@@ -159,8 +178,14 @@ keys. Short IDs are shared by the summary tradespace tooltips,
 comparison tables, and outcome plot legends.
 
 ```python
-from systemeng.visualization import joint_outcomes, outcome_tradespace
+from pathlib import Path
 
+from studies.example_backup import study
+from systemeng.visualization import export_chart, joint_outcomes, outcome_tradespace
+
+result = study.run(samples=100, seed=42)
+metrics = {metric.id: metric for metric in study.metrics}
+selected_concept_ids = ("D-004", "D-002")
 cloud = outcome_tradespace(
     result.evaluations, scenario="long_outage",
     x=metrics["cost_usd"], y=metrics["reserve_wh"],
@@ -171,7 +196,15 @@ joint = joint_outcomes(
     x=metrics["cost_usd"], y=metrics["reserve_wh"],
     concept=selected_concept_ids[0], show_limits=True,
 )
+output = Path("runs/outcome-example")
+export_chart(cloud, output, name="paired-outcomes")
+export_chart(joint, output, name="joint-outcomes")
 ```
+
+![Workshop sample outcomes form vertical stacks at each design’s fixed cost, with box plots showing the spread of reserve.](images/visualization/workshop-outcomes.svg)
+
+*The points for `D-004` cross the reserve limit; the points for `D-002`
+stay above it. Cost does not vary within either design.*
 
 Each dot contains two outcomes from the **same evaluation**.
 `outcome_tradespace()` compares selected concepts and adds a marginal
@@ -196,7 +229,7 @@ preferred direction without changing the study's Pareto objectives.
 Pass `x_domain=(lower, upper)` or `y_domain=(lower, upper)` in metric units
 to `tradespace()`, `outcome_tradespace()`, or `joint_outcomes()`. You can
 fix either axis and leave the other automatic. For example, pass the same
-`x_domain=(0, 800)` to each workshop chart to compare costs on one scale.
+`x_domain=(0, 900)` to each workshop chart to compare costs on one scale.
 
 Explicit bounds crop the view. They don't change Pareto ranking, box plot
 statistics, or density fits. A cropped marginal histogram can have an area
@@ -204,7 +237,8 @@ less than one: it still normalizes by the total sample count, not just the
 draws in view. Displayed limit rules outside an explicit range are not drawn.
 
 To build a report section with automatic shared ranges, list the
-`(scenario, design)` pairs to compare. This satellite example shows the same
+`(scenario, design)` pairs to compare. Use `result` and `metrics` from the
+[satellite grid example](#build-a-metric-comparison-grid) to show the same
 design in two scenarios:
 
 ```python
@@ -232,6 +266,10 @@ from systemeng.visualization import utility_curve
 
 curve = utility_curve(metrics["power_margin"], domain=(-10, 45), show_limits=True)
 ```
+
+Here `metrics` comes from the [satellite grid example](#build-a-metric-comparison-grid).
+
+![Power-margin utility remains zero through 0 W, rises smoothly through 0.6 at 10 W, and reaches 1 at 30 W. Negative margin is shaded.](images/visualization/power-utility.svg)
 
 A utility curve uses the same dashed rules and no-go shading on the
 **input metric** axis. This does not alter the utility function, and

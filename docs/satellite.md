@@ -20,6 +20,13 @@ both outputs. The other tradespaces remain free of these bars.
 
 ## Read the review
 
+Start with the nominal cost–area chart shown below. Find the dashed
+3,000 km²/day limit, then follow the Pareto front to see where higher
+cost buys more median coverage. In the HTML report, hover on one of
+those points and look up the same design ID in the table.
+
+![Nominal satellite cost versus delivered area. A short Pareto front connects eligible designs above the shaded area limit.](images/visualization/satellite-nominal.svg)
+
 1. **Start with Nominal operations.** Five decisions cover the imager,
    orbit, solar array, radio, and recorder. There are 72 combinations.
    Two interface rules reject 27, leaving 45 architectures to evaluate.

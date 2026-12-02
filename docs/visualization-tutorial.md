@@ -79,8 +79,13 @@ reserve is about **−44 Wh**, and **67 of 100 draws** failed the reserve limit.
 only eligible design, so the front is a single point. `D-001` isn't plotted:
 it was rejected by a compatibility rule before any evaluations.
 
-The same command wrote `tradespace.svg`. It shows the same comparison as
-vector artwork, without the hover tooltips.
+The same command wrote `tradespace.svg`, shown below. In the static chart,
+use the legend to find the only Pareto design. The shaded region below
+0 Wh marks negative reserve.
+
+![Long-outage tradespace: one brown Pareto point above 0 Wh and two gray points below it.](images/visualization/tutorial-tradespace.svg)
+
+*Workshop example: 100 draws per design, seed 42. Each dot is a median.*
 
 ## 3. Publish the chart and table together
 
@@ -105,9 +110,14 @@ export_pdf(report, output / "report.pdf")
 
 Run the same command again and open `report.html` in the output directory.
 Filter the table for `D-004` and match the row to the chart by its design
-ID. The row reports **33%** sampled feasibility. Filtering the table does
-not change the chart. Open `report.pdf` to see the chart and table in a
-static, paginated document.
+ID. You should see a row like this (only a few columns are shown here):
+
+| Design ID | Concept | `reserve_wh` (Wh) | Feasible |
+| --- | --- | ---: | ---: |
+| `D-004` | `battery=small,charger=regulated` | −43.82 | 33.0% |
+
+Filtering the table does not change the chart. Open `report.pdf` to see
+the chart and table in a static, paginated document.
 
 You've taken one run from raw evaluations to a chart, a table, and a report.
 For a larger example with multiple metrics and views, go to

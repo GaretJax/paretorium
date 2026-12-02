@@ -33,8 +33,13 @@ export_html(report, Path("runs/backup/report.html"))
 export_pdf(report, Path("runs/backup/report.pdf"))
 ```
 
-Use [the tradespace how-to](visualization.md) to produce `chart` and
-`table`. You can also insert an Altair chart you created yourself. For a
+Use the [workshop comparison in the tradespace how-to](visualization.md#make-a-tradespace-from-your-own-results)
+to produce `chart` and `table`. The first page of the resulting PDF puts
+the chart, caption, and comparison table together:
+
+![First page of the backup power report: the long-outage tradespace appears above a table of three compatible designs.](images/visualization/workshop-report-page.png)
+
+You can also insert an Altair chart you created yourself. For a
 common style across built-in views, pass the same
 [`Theme`](visualization.md#style-several-charts-with-a-theme) while
 building them. Publishers don't restyle the charts.
@@ -61,11 +66,32 @@ must match. Use **Search in** to restrict the search to one column. **Reset**
 restores the original order and shows all rows. Each table is independent:
 sorting and filtering do not change the charts, data, or PDF.
 
+For example, open the workshop `report.html`, choose **Comparison status**
+in **Search in**, and type `Pareto` in **Filter rows**. Only `D-002` remains
+in the long-outage table; the chart still shows all three designs. Select
+**Reset** before sorting by **reserve_wh (Wh)** to compare all three again.
+
 ## Document input assumptions
 
 `parameter_atlas(study)` builds a section with one figure per declared
 input. A single figure is also available via
 `parameter_distribution(parameter, scenarios=study.scenarios)`.
+
+For example, pull out the workshop load assumption to include it in a
+shorter report, or publish it as a standalone chart:
+
+```python
+from pathlib import Path
+
+from studies.example_backup import study
+from systemeng.visualization import export_chart, parameter_distribution
+
+load = next(parameter for parameter in study.parameters if parameter.id == "load_w")
+figure = parameter_distribution(load, scenarios=study.scenarios)
+export_chart(figure.chart, Path("runs/backup"), name="load-assumption")
+```
+
+![Triangular load assumption with a peak at 220 W and endpoints at 180 W and 270 W.](images/visualization/load-assumption.svg)
 
 The atlas shows definitions, **not sampled data**. It includes the base
 assumption, each option-specific case, and explicit scenario overrides.
