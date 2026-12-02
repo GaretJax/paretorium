@@ -1,0 +1,19 @@
+[project]
+site_name = "systemeng"
+site_description = "Author and run modular systems engineering trade studies."
+site_url = "https://systemeng.pearlfleet.net/"
+docs_dir = "docs"
+site_dir = "site"
+strict = true
+
+nav = [
+  { "Home" = "index.md" },
+  { "Authoring a study" = "authoring.md" },
+  { "Workshop backup example" = "example.md" },
+]
+
+[project.theme]
+features = ["content.code.copy", "navigation.top"]
+
+[project.markdown_extensions.pymdownx.snippets]
+check_paths = true

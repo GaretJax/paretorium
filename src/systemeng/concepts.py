@@ -1,0 +1,134 @@
+"""Discrete architectural decisions and compatibility screening."""
+
+from collections.abc import Callable, Iterable, Mapping
+from dataclasses import dataclass, field
+from itertools import product
+from re import fullmatch
+from types import MappingProxyType
+from typing import Protocol
+
+
+class Identified(Protocol):
+    @property
+    def id(self) -> str: ...
+
+
+def require_id(value: str) -> None:
+    if not isinstance(value, str) or not fullmatch(
+        r"[A-Za-z0-9_][\w.-]*", value
+    ):
+        raise ValueError(f"Invalid identifier: {value!r}")
+
+
+def require_unique(items: Iterable[Identified], kind: str) -> None:
+    ids: set[str] = set()
+    for item in items:
+        require_id(item.id)
+        if item.id in ids:
+            raise ValueError(f"Duplicate {kind}: {item.id!r}")
+        ids.add(item.id)
+
+
+@dataclass(frozen=True)
+class Option:
+    id: str
+    name: str = ""
+    source: str = ""
+
+
+@dataclass(frozen=True)
+class Decision:
+    id: str
+    options: tuple[Option, ...]
+    name: str = ""
+
+    def __post_init__(self) -> None:
+        require_id(self.id)
+        object.__setattr__(self, "options", tuple(self.options))
+        if not self.options:
+            raise ValueError(f"Decision {self.id!r} has no options")
+        require_unique(self.options, f"option in {self.id}")
+
+
+@dataclass(frozen=True)
+class Concept:
+    choices: Mapping[str, str] = field(default_factory=dict)
+
+    def __post_init__(self) -> None:
+        for decision, option in self.choices.items():
+            require_id(decision)
+            require_id(option)
+        object.__setattr__(
+            self, "choices", MappingProxyType(dict(self.choices))
+        )
+
+    @property
+    def id(self) -> str:
+        return (
+            ",".join(f"{k}={v}" for k, v in sorted(self.choices.items()))
+            or "baseline"
+        )
+
+    def __getitem__(self, decision: str) -> str:
+        return self.choices[decision]
+
+    def matches(self, selector: Mapping[str, str]) -> bool:
+        return all(
+            self.choices.get(key) == value for key, value in selector.items()
+        )
+
+
+@dataclass(frozen=True)
+class CompatibilityRule:
+    id: str
+    check: Callable[[Concept], bool]
+    reason: str
+
+    def __post_init__(self) -> None:
+        require_id(self.id)
+        if not self.reason.strip():
+            raise ValueError(f"Rule {self.id!r} needs a rejection reason")
+
+
+@dataclass(frozen=True)
+class Candidate:
+    concept: Concept
+    rejected_by: tuple[CompatibilityRule, ...]
+
+    @property
+    def compatible(self) -> bool:
+        return not self.rejected_by
+
+
+@dataclass(frozen=True)
+class DesignSpace:
+    decisions: tuple[Decision, ...] = ()
+    rules: tuple[CompatibilityRule, ...] = ()
+
+    def __post_init__(self) -> None:
+        object.__setattr__(self, "decisions", tuple(self.decisions))
+        object.__setattr__(self, "rules", tuple(self.rules))
+        require_unique(self.decisions, "decision")
+        require_unique(self.rules, "compatibility rule")
+
+    def validate_selector(self, choices: Mapping[str, str]) -> None:
+        catalog = {d.id: {o.id for o in d.options} for d in self.decisions}
+        for key, value in choices.items():
+            if key not in catalog or value not in catalog[key]:
+                raise ValueError(f"Unknown decision/option: {key}={value}")
+
+    def screen(self, concept: Concept) -> Candidate:
+        self.validate_selector(concept.choices)
+        missing = {d.id for d in self.decisions} - concept.choices.keys()
+        if missing:
+            raise ValueError(f"Missing decision choices: {sorted(missing)}")
+        return Candidate(
+            concept, tuple(r for r in self.rules if not r.check(concept))
+        )
+
+    def candidates(self) -> Iterable[Candidate]:
+        keys = [d.id for d in self.decisions]
+        for selection in product(
+            *((o.id for o in d.options) for d in self.decisions)
+        ):
+            yield self.screen(Concept(dict(zip(keys, selection, strict=True))))

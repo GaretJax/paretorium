@@ -1,0 +1,13 @@
+{
+  "name": "systemeng-docs",
+  "private": true,
+  "scripts": {
+    "docs:build": "uv run --locked --group docs zensical build",
+    "docs:preview": "npm run docs:build && wrangler dev",
+    "docs:check": "npm run docs:build && wrangler deploy --dry-run",
+    "docs:deploy": "npm run docs:build && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.170.0"
+  }
+}

@@ -1,0 +1,18 @@
+# Local environments and tooling
+.venv/
+.envrc
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+._*
+
+# Generated study results
+/runs/
+
+# Documentation build and local Workers tooling
+/site/
+/node_modules/
+/.wrangler/
