@@ -336,8 +336,13 @@ class ReportTest(unittest.TestCase):
             joint_atlas,
             importance,
             utilities,
+            wiring,
             atlas,
         ) = report.sections
+        self.assertEqual(wiring.title, "Model wiring")
+        [dag] = wiring.blocks
+        assert isinstance(dag, Figure)
+        self.assertIn("Model DAG", dag.chart.to_dict()["title"]["text"])
         self.assertEqual(utilities.title, "Stakeholder utility")
         self.assertEqual(len(utilities.blocks), 4)
         grid = utilities.blocks[-1]

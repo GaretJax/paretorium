@@ -89,7 +89,17 @@ class NotebookDisplayTest(unittest.TestCase):
         with self.assertRaisesRegex(TypeError, "Altair chart"):
             display_notebook(cast(Table, object()))
 
-    def test_colab_lesson_runs_without_the_upload_cell(self):
+    def test_colab_download_contains_no_saved_results(self):
+        root = Path(__file__).resolve().parents[1]
+        path = root / "docs/downloads/pearl-speed-power.ipynb"
+        notebook = json.loads(path.read_text(encoding="utf-8"))
+        for cell in notebook["cells"]:
+            self.assertIn(cell["cell_type"], ("code", "markdown"))
+            if cell["cell_type"] == "code":
+                self.assertEqual(cell["outputs"], [])
+                self.assertIsNone(cell["execution_count"])
+
+    def test_colab_lesson_runs_without_the_install_cell(self):
         root = Path(__file__).resolve().parents[1]
         path = root / "docs/downloads/pearl-speed-power.ipynb"
         notebook = json.loads(path.read_text(encoding="utf-8"))

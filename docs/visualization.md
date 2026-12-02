@@ -66,6 +66,47 @@ The companion `Table` keeps raw values in `rows` and display order, labels,
 units, and formats in `columns`. It doesn't impose a page layout or turn
 percentages into strings.
 
+## Inspect the model DAG
+
+**Added in Paretorium 0.2.0.**
+
+Use `model_dag()` to check which declared quantities feed each model
+and which outputs the study reports. You don't need a `RunResult`.
+
+```python
+from pathlib import Path
+
+from paretorium.visualization import export_chart, model_dag
+from studies.example_backup import study
+
+dag = model_dag(study)
+export_chart(dag, Path("runs/workshop-visualization"), name="model-dag")
+```
+
+![Workshop DAG: the demand and supply models produce energy quantities that feed balance, and the reported metrics sit on the right.](images/visualization/workshop-model-dag.svg)
+
+Follow `demand_wh` and `usable_wh` into `balance`, then follow its output
+to the reported reserve metric. An output port and a metric with the
+same ID appear as separate nodes: one carries the calculated value,
+and the other marks it for reporting and optional comparison or limits.
+
+If any models are conditional, pass a complete `Concept` as
+`model_dag(study, concept=concept)` to show only its active models.
+Scenario overrides change parameter values, not the connections.
+The view checks the selected wiring but does not sample parameters or
+execute models. The layout assigns columns by dependency depth, then
+reorders nodes and long-edge lanes to reduce crossings. Wire-only lanes
+use less vertical space than box rows. The layout keeps whole wire runs
+horizontal where clearance allows, even if that means uneven spacing
+between boxes or adding a little height. A final pass makes the remaining
+slopes shallower without breaking the aligned runs. The ordering stays the
+same. No Graphviz or layout service is needed.
+
+In interactive HTML or `display_notebook(dag)`, hover over a node to
+highlight its direct incoming and outgoing connections and see its details.
+Hover over a wire to highlight just that connection. SVG and PDF exports
+are static. To include the DAG in a report, wrap it in a `Figure`.
+
 ## Build a metric comparison grid
 
 Pass the `(x, y)` pairs you want to compare, in reading order. In this

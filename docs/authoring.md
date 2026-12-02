@@ -55,6 +55,9 @@ No decisions produces one `baseline` concept; no declared scenarios uses one `ba
 
 Models can consume parameters or earlier model outputs by ID. The runner checks for missing producers, duplicate producers, unit mismatches, and cycles, and orders the active models. Names and units must match exactly; use `"1"` for dimensionless values. No implicit conversion or coupled feedback solving is performed. A model receives only its declared inputs, not the rest of the study state, and must return all and only its declared outputs. Put conversions and any bounded solver inside a model with explicit contracts. Add a model or alternate implementation by changing your study module, not the runner.
 
+To inspect how the declared ports connect, see
+[Inspect the model DAG](visualization.md#inspect-the-model-dag).
+
 ## Express stakeholder utility
 
 Set `Metric.utility` to a callable that maps a value in the metric's units

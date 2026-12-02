@@ -11,6 +11,7 @@ study workflow, not how to predict or size the real PEARL vehicle.
 ## 1. Open the notebook and install the framework
 
 1. Download [the speed–power notebook](downloads/pearl-speed-power.ipynb).
+   It contains only prose and unexecuted code; results appear when you run it.
 2. Open [Google Colab](https://colab.research.google.com/), choose
    **File → Upload notebook**, and select that file. Connect to a CPU
    runtime with **Python 3.13 or newer**.
@@ -18,7 +19,7 @@ study workflow, not how to predict or size the real PEARL vehicle.
    version from PyPI:
 
    ```python
-   %pip install "paretorium[visualization]==0.1.1"
+   %pip install "paretorium[visualization]==0.2.0"
    ```
 
 Colab already includes IPython. Use the `visualization` extra, not
@@ -36,7 +37,7 @@ these commands from the folder containing the downloaded notebook.
 Then skip its install cell:
 
 ```bash
-python -m pip install "paretorium[notebook]==0.1.1" jupyterlab
+python -m pip install "paretorium[notebook]==0.2.0" jupyterlab
 python -m jupyter lab pearl-speed-power.ipynb
 ```
 

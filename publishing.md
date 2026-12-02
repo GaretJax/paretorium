@@ -34,12 +34,13 @@ PyPI API token belongs in GitHub Secrets.
 
 Update the version in `pyproject.toml`, run `uv lock`, and merge the change
 into `main`. Tag that reviewed commit with `v` followed by the exact package
-version. Push just the tag to trigger a release. For the first release:
+version. Push just the tag to trigger a release:
 
 ```bash
 git fetch origin main
-git tag -a v0.1.0 origin/main -m 'Paretorium 0.1.0'
-git push origin refs/tags/v0.1.0
+version=$(git show origin/main:pyproject.toml | python -c 'import sys, tomllib; print(tomllib.loads(sys.stdin.read())["project"]["version"])')
+git tag -a "v$version" origin/main -m "Paretorium $version"
+git push origin "refs/tags/v$version"
 ```
 
 Watch **Actions → PyPI release**. The release job publishes the same files
@@ -48,7 +49,7 @@ that passed the build checks. Then verify the project on
 3.13+ environment:
 
 ```bash
-python -m pip install 'paretorium[notebook]==0.1.0'
+python -m pip install "paretorium[notebook]==$version"
 python -m paretorium --help
 ```
 

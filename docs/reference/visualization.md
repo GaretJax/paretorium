@@ -5,6 +5,15 @@ Public imports from `paretorium.visualization`. Install with
 [Create your first tradespace](../visualization-tutorial.md), or see
 [How visualization is organized](../visualization-concepts.md) to choose a view.
 
+## Model wiring
+
+Added in Paretorium 0.2.0.
+See [Inspect the model DAG](../visualization.md#inspect-the-model-dag).
+
+::: paretorium.visualization.model_dag
+    options:
+      heading_level: 3
+
 ## Summary comparisons
 
 Use `ConceptSummary` records from `summarize()`. Choose a scenario and

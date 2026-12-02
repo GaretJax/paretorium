@@ -13,6 +13,7 @@ resample inputs, or change a study's objectives. Install it with
 | Which designs trade cost against performance? | Concept summaries from `summarize()` | `tradespace()` and its companion `tradespace_table()` |
 | Does the answer change with the metrics or decisions I focus on? | Concept summaries | `comparison_grid()` for metric pairs; `decision_atlas()` for decision and option-pair coloring |
 | How variable are the paired outcomes of selected designs? | Raw `EvaluationResult` records | `outcome_tradespace()`, `joint_outcomes()`, `joint_outcome_atlas()` |
+| How do inputs feed models and reported metrics? | The `Study`, plus a `Concept` for conditional models | [`model_dag()`](visualization.md#inspect-the-model-dag) |
 | What input assumptions did I declare? | The `Study`, or a `Parameter` and any scenarios to show | `parameter_atlas()`, `parameter_distribution()` |
 | How does a metric value map to stakeholder utility? | A `Metric` with a utility callable | `utility_curve()` |
 | Which decisions are associated with variation in an outcome? | A precomputed `ArchitecturalImportance` result | `architectural_importance_section()` |

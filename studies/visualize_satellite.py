@@ -26,6 +26,7 @@ from paretorium.visualization import (
     export_html,
     export_pdf,
     joint_outcome_atlas,
+    model_dag,
     outcome_tradespace,
     parameter_atlas,
     tradespace,
@@ -119,9 +120,23 @@ def build_report(
                 )
             ),
             _stakeholder_section(summaries, metrics, intervals, theme),
-            parameter_atlas(study, theme=theme),
         )
     )
+    sections.append(
+        Section(
+            "Model wiring",
+            (
+                Figure(
+                    model_dag(study, theme=theme),
+                    "Parameters and outputs feed the engineering models and "
+                    "stakeholder scores. Both scenarios use this same wiring.",
+                ),
+            ),
+            introduction="In HTML, scroll across the graph and hover over boxes "
+            "or wires to highlight connections. In PDF, zoom in on the vector figure.",
+        )
+    )
+    sections.append(parameter_atlas(study, theme=theme))
     compatible = len(summaries) // len(study.scenarios)
     return Report(
         "Earth-observation satellite trade study",

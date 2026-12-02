@@ -29,7 +29,7 @@ class Theme:
         limit_opacity: Fill opacity for no-go regions, between zero and one.
         reference_color: Color of reference markers and labels.
         ideal_color: Color of the ideal-direction marker.
-        highlight_color: Accent color for a highlighted subset's Pareto front.
+        highlight_color: Accent color for highlighted subset fronts and DAG connections.
         sample_opacity: Opacity of individual sample points, between zero and one.
         metric_color_scheme: Named Vega color scheme for quantitative color.
         design_label_color: Text color for visible design IDs.

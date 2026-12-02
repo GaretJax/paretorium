@@ -87,7 +87,14 @@ those points and look up the same design ID in the table.
    status. Follow `D-035` and `D-071` from the outcome comparison by their
    visible labels. Utility scores do not replace the raw limits or the
    study's default Pareto objectives.
-8. **Check the parameter atlas.** Orbital altitude has fixed values
+8. **Trace the model wiring.** In **Model wiring**, follow the parameters
+   and hardware outputs into the imaging, power, and delivery models,
+   then follow their outputs into the stakeholder score models. In the
+   HTML report, scroll horizontally and hover over a box or connection
+   to highlight its wiring. In the PDF, zoom in on the vector figure.
+   Both scenarios share the same wiring. You can also
+   [open the full-size DAG](images/visualization/satellite-model-dag.svg).
+9. **Check the parameter atlas.** Orbital altitude has fixed values
    selected by the orbit decision. Contact time has two triangular
    densities. The cloud-free fraction uses a **scaled beta distribution**,
    bounded between 40% and 80%. The imagery data volume multiplier uses a

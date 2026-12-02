@@ -1,5 +1,6 @@
 """Reusable Altair visualization components (requires the visualization extra)."""
 
+from .dag import model_dag
 from .decisions import DecisionColor
 from .export import export_chart
 from .grid import comparison_grid
@@ -46,6 +47,7 @@ __all__ = [
     "joint_outcome_atlas",
     "joint_outcomes",
     "metric_limit_layer",
+    "model_dag",
     "outcome_tradespace",
     "parameter_atlas",
     "parameter_distribution",
