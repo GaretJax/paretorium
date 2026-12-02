@@ -18,8 +18,15 @@ study workflow, not how to predict or size the real PEARL vehicle.
    version from PyPI:
 
    ```python
-   %pip install "paretorium[notebook]==0.1.0"
+   %pip install "paretorium[visualization]==0.1.1"
    ```
+
+Colab already includes IPython. Use the `visualization` extra, not
+`notebook`, so pip leaves Colab's pinned IPython in place. If an older
+copy of this notebook upgraded IPython, save your work, choose
+**Runtime → Disconnect and delete runtime**, and reconnect. Run the
+corrected install cell in the fresh runtime; restarting alone does not
+undo the upgrade.
 
 When Colab resets the runtime, rerun the install cell. No wheel upload,
 repository checkout, or GitHub credentials are needed.
@@ -29,7 +36,7 @@ these commands from the folder containing the downloaded notebook.
 Then skip its install cell:
 
 ```bash
-python -m pip install "paretorium[notebook]==0.1.0" jupyterlab
+python -m pip install "paretorium[notebook]==0.1.1" jupyterlab
 python -m jupyter lab pearl-speed-power.ipynb
 ```
 

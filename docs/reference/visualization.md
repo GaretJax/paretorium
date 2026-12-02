@@ -128,9 +128,10 @@ publish a report. `export_chart()` instead exports a standalone chart.
 
 ## Interactive notebook display
 
-Install with `python -m pip install "paretorium[notebook]"`. See the
-[Colab tutorial](../colab.md) for a walkthrough. The same function works
-in Jupyter and other IPython notebook frontends that allow scripted HTML.
+For local Jupyter, install with `python -m pip install "paretorium[notebook]"`.
+In [Colab](../colab.md), install only `paretorium[visualization]` to keep the
+runtime's built-in IPython. The same function works in IPython notebook
+frontends that allow scripted HTML.
 
 ::: paretorium.visualization.display_notebook
     options:

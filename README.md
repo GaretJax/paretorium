@@ -10,8 +10,8 @@ Requires Python 3.13+. In a virtual environment:
 python -m pip install paretorium
 ```
 
-Use `paretorium[visualization]` for charts and reports, or
-`paretorium[notebook]` for Jupyter and Colab. See the
+Use `paretorium[visualization]` for charts, reports, and Google Colab.
+For local Jupyter, use `paretorium[notebook]`. See the
 [installation guide](https://paretorium.stoppani.name/install/) for the
 extras and downloadable examples.
 
@@ -69,10 +69,11 @@ to choose a view.
 
 ## Work in a notebook
 
-Install with `python -m pip install "paretorium[notebook]"` and use
-`paretorium.visualization.display_notebook` to show charts, sortable tables,
-atlases, or whole reports in an output cell. Follow the
-[Colab speed–power tutorial](docs/colab.md) to build a small study step by step.
+Install with `python -m pip install "paretorium[notebook]"` for local
+Jupyter. In Colab, use `%pip install "paretorium[visualization]"` to keep its
+built-in IPython. Use `paretorium.visualization.display_notebook` to show
+interactive charts, sortable tables, atlases, or reports in a cell. Follow
+the [Colab speed–power tutorial](docs/colab.md) to build a study step by step.
 
 ## License and releases
 

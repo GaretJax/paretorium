@@ -4,7 +4,7 @@ build-backend = "uv_build"
 
 [project]
 name = "paretorium"
-version = "0.1.0"
+version = "0.1.1"
 description = "Author and run modular systems engineering trade studies"
 readme = "README.md"
 license = "MIT"
@@ -18,7 +18,7 @@ Source = "https://github.com/GaretJax/paretorium"
 
 [project.optional-dependencies]
 excel = ["openpyxl>=3.1,<4"]
-notebook = ["paretorium[visualization]", "ipython>=8,<10"]
+notebook = ["paretorium[visualization]", "ipython>=7.34,<10"]
 propulsion = ["scipy>=1.16.3,<2"]
 visualization = [
     "altair>=5,<7",

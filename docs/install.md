@@ -24,8 +24,8 @@ The core install has no third-party runtime dependencies.
 
 | Extra | Install when you need |
 | --- | --- |
-| `visualization` | Altair charts, parameter atlases, and HTML, SVG, or PDF output. |
-| `notebook` | Interactive Jupyter or Colab output. Includes `visualization`. |
+| `visualization` | Charts, atlases, reports, and interactive output in Colab. |
+| `notebook` | Local Jupyter setup. Installs IPython and includes `visualization`. |
 | `excel` | Excel workbooks for architectural importance results. CSV doesn't require it. |
 | `propulsion` | The optional SciPy-based static thrust allocation helper. |
 
@@ -36,8 +36,10 @@ environment:
 python -m pip install "paretorium[notebook,excel]"
 ```
 
-In Colab, use `%pip install "paretorium[notebook]"` in a code cell. See
-[the Colab tutorial](colab.md) for a complete notebook and setup instructions.
+In Colab, use `%pip install "paretorium[visualization]"` in a code cell.
+Colab supplies its own pinned IPython; the `notebook` extra can replace
+it with an incompatible version. See [the Colab tutorial](colab.md) for
+a complete notebook and reset instructions.
 
 ## Download the examples
 
