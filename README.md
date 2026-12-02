@@ -21,6 +21,32 @@ Replace `studies.example_backup` with `studies.my_study` to run your own. The sa
 
 See the [study authoring guide](docs/authoring.md) for the interfaces, units, assumptions, and output semantics. The core is independent of PEARL, Google, and the course workbooks, and has no third-party runtime dependencies on Python 3.13+.
 
+## Export tabular results
+
+Use `--format csv --out runs/backup-csv` for a CSV bundle. JSON remains
+the default. The optional `excel` extra writes Excel workbooks from
+architectural-importance results. See the
+[export guide](docs/evaluation.md#export-a-run-as-csv).
+
+## Visualize a study
+
+The optional visualization package includes composable Altair layers,
+tradespaces and tables, a parameter atlas, and interactive HTML and PDF
+report publishers. Generate the workshop or synthetic satellite review:
+
 ```bash
-uv run --locked python -m unittest discover -s tests -v
+uv run --locked --extra visualization python -m studies.visualize_backup
+uv run --locked --extra visualization python -m studies.visualize_satellite
+```
+
+Reports go under `runs/workshop-visualization/` and `runs/satellite-review/`.
+Start with [Create your first tradespace](docs/visualization-tutorial.md),
+or see [How visualization is organized](docs/visualization-concepts.md)
+to choose a view.
+
+## Tests
+
+```bash
+uv run --locked python -m unittest discover -s tests -p test_framework.py -v
+uv run --locked --extra visualization --extra propulsion --extra excel python -m unittest discover -s tests -v
 ```

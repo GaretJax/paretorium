@@ -1,6 +1,6 @@
 """Scenario-local uncertainty summaries and multiobjective comparison."""
 
-from collections import defaultdict
+from collections import Counter, defaultdict
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from math import floor
@@ -17,19 +17,22 @@ type Statistic = Literal["mean", "p05", "p50", "p95"]
 
 @dataclass(frozen=True)
 class MetricSummary:
-    """Mean and interpolated 5th, 50th, and 95th percentiles for one metric.
+    """Statistics and limit failures for one metric.
 
-        Args:
-            mean: Arithmetic mean.
-            p05: Interpolated fifth percentile.
-            p50: Interpolated median.
-            p95: Interpolated 95th percentile.
+    Args:
+        mean: Arithmetic mean.
+        p05: Interpolated fifth percentile.
+        p50: Interpolated median.
+        p95: Interpolated 95th percentile.
+        violation_count: Number of samples outside this metric's limits.
+            Zero means no violations; `None` means counts were not supplied.
     """
 
     mean: float
     p05: float
     p50: float
     p95: float
+    violation_count: int | None = None
 
     def value(self, statistic: Statistic) -> float:
         match statistic:
@@ -49,12 +52,12 @@ class MetricSummary:
 class ConceptSummary:
     """Sample count, joint feasibility rate, and metric summaries for one concept in one scenario.
 
-        Args:
-            concept: Architecture summarized.
-            scenario_id: Operating scenario ID.
-            samples: Number of evaluations included.
-            feasibility_rate: Fraction of samples meeting all metric limits.
-            metrics: Summary statistics keyed by metric ID.
+    Args:
+        concept: Architecture summarized.
+        scenario_id: Operating scenario ID.
+        samples: Number of evaluations included.
+        feasibility_rate: Fraction of samples meeting all metric limits.
+        metrics: Summary statistics keyed by metric ID.
     """
 
     concept: Concept
@@ -85,6 +88,9 @@ def summarize(
             raise ValueError(
                 f"Inconsistent metric sets for {scenario}/{records[0].concept.id}"
             )
+        violations = Counter(
+            key for record in records for key in set(record.violations)
+        )
         for metric_id in metric_ids:
             values = sorted(r.metrics[metric_id] for r in records)
             stats[metric_id] = MetricSummary(
@@ -92,6 +98,7 @@ def summarize(
                 _quantile(values, 0.05),
                 _quantile(values, 0.50),
                 _quantile(values, 0.95),
+                violations[metric_id],
             )
         summaries.append(
             ConceptSummary(

@@ -13,9 +13,9 @@ from .parameters import finite_number, require_units
 class Port:
     """A named numeric input or output with an exact-match unit string. Use `1` for dimensionless quantities.
 
-        Args:
-            id: Quantity ID used to connect producers and consumers.
-            units: Exact unit string. Use `"1"` for dimensionless quantities.
+    Args:
+        id: Quantity ID used to connect producers and consumers.
+        units: Exact unit string. Use `"1"` for dimensionless quantities.
     """
 
     id: str
@@ -35,19 +35,19 @@ type ModelFunction = Callable[
 class Model:
     """A callable with declared input and output ports. The optional `when` selector activates it only for matching concepts.
 
-        Args:
-            id: Unique model ID within the study.
-            inputs: Declared numeric input ports supplied by parameters or
-                upstream models. Use an empty tuple for no numeric inputs.
-            outputs: Nonempty tuple of numeric output ports. Each active
-                quantity must have one producer.
-            evaluate: Function called as `evaluate(concept, inputs)`. The
-                inputs are a read-only mapping from declared port IDs to
-                numbers. Return all and only the declared output IDs with
-                finite numeric values.
-            when: Optional decision-ID to option-ID mapping. Every entry must
-                match for the model to run. Omit to activate it for all
-                concepts.
+    Args:
+        id: Unique model ID within the study.
+        inputs: Declared numeric input ports supplied by parameters or
+            upstream models. Use an empty tuple for no numeric inputs.
+        outputs: Nonempty tuple of numeric output ports. Each active
+            quantity must have one producer.
+        evaluate: Function called as `evaluate(concept, inputs)`. The
+            inputs are a read-only mapping from declared port IDs to
+            numbers. Return all and only the declared output IDs with
+            finite numeric values.
+        when: Optional decision-ID to option-ID mapping. Every entry must
+            match for the model to run. Omit to activate it for all
+            concepts.
     """
 
     id: str
@@ -71,14 +71,18 @@ class Model:
 class Metric:
     """A reported quantity with optional inclusive limits and a `min` or `max` objective.
 
-        Args:
-            id: ID of a numeric quantity produced by a parameter or model.
-            units: Units matching the producer exactly.
-            objective: `"min"`, `"max"`, or `None` to omit from Pareto
-                ranking.
-            minimum: Inclusive lower feasibility limit, or `None`.
-            maximum: Inclusive upper feasibility limit, or `None`.
-            name: Optional display label.
+    Args:
+        id: ID of a numeric quantity produced by a parameter or model.
+        units: Units matching the producer exactly.
+        objective: `"min"`, `"max"`, or `None` to omit from Pareto
+            ranking.
+        minimum: Inclusive lower feasibility limit, or `None`.
+        maximum: Inclusive upper feasibility limit, or `None`.
+        name: Optional display label.
+        utility: Optional single-attribute utility function. It takes a value
+            in the metric's units and returns a score in [0, 1]. Models may
+            call it explicitly; attaching it does not affect evaluation,
+            feasibility, or objectives.
     """
 
     id: str
@@ -87,10 +91,13 @@ class Metric:
     minimum: float | None = None
     maximum: float | None = None
     name: str = ""
+    utility: Callable[[float], float] | None = field(default=None, hash=False)
 
     def __post_init__(self) -> None:
         require_id(self.id)
         require_units(self.units)
+        if self.utility is not None and not callable(self.utility):
+            raise TypeError(f"Utility for {self.id!r} must be callable")
         if self.objective not in (None, "min", "max"):
             raise ValueError(f"Invalid objective for {self.id!r}")
         if self.minimum is not None:
@@ -103,6 +110,10 @@ class Metric:
             and self.minimum > self.maximum
         ):
             raise ValueError(f"Minimum exceeds maximum for {self.id!r}")
+
+    def port(self) -> Port:
+        """Return a port with this metric's ID and units for a model input or output."""
+        return Port(self.id, self.units)
 
     def satisfied_by(self, value: float) -> bool:
         return (self.minimum is None or value >= self.minimum) and (

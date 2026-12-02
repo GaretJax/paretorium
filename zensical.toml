@@ -8,18 +8,28 @@ strict = true
 
 nav = [
   { "Home" = "index.md" },
-  { "Tutorials" = [{ "Run your first trade study" = "example.md" }] },
-  { "How-to guides" = [{ "Author a study" = "authoring.md" }] },
+  { "Tutorials" = [
+    { "Run your first trade study" = "example.md" },
+    { "Create your first tradespace" = "visualization-tutorial.md" },
+    { "Review a satellite tradespace" = "satellite.md" },
+  ] },
+  { "How-to guides" = [
+    { "Author a study" = "authoring.md" },
+    { "Plot a tradespace" = "visualization.md" },
+    { "Publish a study report" = "reports.md" },
+  ] },
   { "API reference" = [
     { "Studies and scenarios" = "reference/studies.md" },
     { "Concepts and decisions" = "reference/concepts.md" },
     { "Parameters and uncertainty" = "reference/parameters.md" },
     { "Models and metrics" = "reference/models.md" },
     { "Analysis" = "reference/analysis.md" },
+    { "Visualization" = "reference/visualization.md" },
   ] },
   { "Explanation" = [
     { "Concepts" = "concepts.md" },
     { "How evaluation works" = "evaluation.md" },
+    { "How visualization is organized" = "visualization-concepts.md" },
   ] },
 ]
 

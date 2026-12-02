@@ -9,6 +9,7 @@ from pathlib import Path
 from typing import Any
 
 from .analysis import Statistic, pareto_front, summarize
+from .interchange import export_run_csv
 from .study import EvaluationError, RunResult, Study
 
 
@@ -32,6 +33,16 @@ def document(
     include_samples: bool,
 ) -> dict[str, Any]:
     summaries = summarize(result.evaluations)
+    fronts = {
+        case.id: pareto_front(
+            summaries,
+            study.metrics,
+            scenario=case.id,
+            statistic=statistic,
+            min_feasibility=min_feasibility,
+        )
+        for case in study.scenarios
+    }
     return {
         "schema_version": 1,
         "study": study.id,
@@ -39,7 +50,18 @@ def document(
         "python": platform.python_version(),
         "seed": result.seed,
         "samples_per_concept_scenario": result.samples,
-        "metrics": [asdict(metric) for metric in study.metrics],
+        # Utility callbacks live in the study source, not the result document.
+        "metrics": [
+            {
+                "id": metric.id,
+                "units": metric.units,
+                "objective": metric.objective,
+                "minimum": metric.minimum,
+                "maximum": metric.maximum,
+                "name": metric.name,
+            }
+            for metric in study.metrics
+        ],
         "parameters": [
             {"id": p.id, "name": p.name, "units": p.units, "source": p.source}
             for p in study.parameters
@@ -51,6 +73,7 @@ def document(
         "rejected": [
             {
                 "concept": choice.concept.id,
+                "design_id": choice.concept.design_id,
                 "choices": dict(choice.concept.choices),
                 "rules": [
                     {"id": r.id, "reason": r.reason}
@@ -62,6 +85,7 @@ def document(
         "summaries": [
             {
                 "concept": row.concept.id,
+                "design_id": row.concept.design_id,
                 "choices": dict(row.concept.choices),
                 "scenario": row.scenario_id,
                 "samples": row.samples,
@@ -74,17 +98,12 @@ def document(
             "statistic": statistic,
             "min_feasibility": min_feasibility,
             "by_scenario": {
-                case.id: [
-                    row.concept.id
-                    for row in pareto_front(
-                        summaries,
-                        study.metrics,
-                        scenario=case.id,
-                        statistic=statistic,
-                        min_feasibility=min_feasibility,
-                    )
-                ]
-                for case in study.scenarios
+                case: [row.concept.id for row in front]
+                for case, front in fronts.items()
+            },
+            "design_ids_by_scenario": {
+                case: [row.concept.design_id for row in front]
+                for case, front in fronts.items()
             },
         },
         **(
@@ -92,6 +111,7 @@ def document(
                 "evaluations": [
                     {
                         "concept": row.concept.id,
+                        "design_id": row.concept.design_id,
                         "scenario": row.scenario_id,
                         "sample": row.sample_index,
                         "parameters": dict(row.parameters),
@@ -123,10 +143,14 @@ def main() -> None:
     )
     parser.add_argument("--min-feasibility", type=float, default=1.0)
     parser.add_argument("--summary-only", action="store_true")
+    parser.add_argument("--format", choices=("json", "csv"), default="json")
     parser.add_argument(
-        "--out", type=Path, help="JSON output path; default: stdout"
+        "--out",
+        type=Path,
+        help="JSON output file (default: stdout) or CSV output directory",
     )
     args = parser.parse_args()
+    out: Path | None = args.out
     try:
         study = load_study(args.study)
         if args.check:
@@ -135,7 +159,21 @@ def main() -> None:
             return
         if not 0 <= args.min_feasibility <= 1:
             raise ValueError("min-feasibility must be in [0, 1]")
+        csv_directory = out if args.format == "csv" else None
+        if args.format == "csv" and csv_directory is None:
+            parser.error("--format csv requires --out DIRECTORY")
         result = study.run(samples=args.samples, seed=args.seed)
+        if csv_directory is not None:
+            export_run_csv(
+                study,
+                result,
+                csv_directory,
+                statistic=args.statistic,
+                min_feasibility=args.min_feasibility,
+                include_samples=not args.summary_only,
+                module=args.study,
+            )
+            return
         rendered = json.dumps(
             document(
                 study,
@@ -148,11 +186,11 @@ def main() -> None:
             indent=2,
             allow_nan=False,
         )
-        if args.out is None:
+        if out is None:
             print(rendered)
         else:
-            args.out.parent.mkdir(parents=True, exist_ok=True)
-            args.out.write_text(rendered + "\n", encoding="utf-8")
+            out.parent.mkdir(parents=True, exist_ok=True)
+            out.write_text(rendered + "\n", encoding="utf-8")
     except (
         ImportError,
         AttributeError,

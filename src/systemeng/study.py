@@ -27,12 +27,12 @@ from .parameters import (
 class Scenario:
     """Named operating conditions with overrides keyed by parameter ID. Overrides take precedence over concept-specific and base values.
 
-        Args:
-            id: Unique scenario identifier.
-            overrides: Parameter IDs mapped to constants or distributions in
-                their original units.
-            name: Optional display label.
-            source: Optional provenance note.
+    Args:
+        id: Unique scenario identifier.
+        overrides: Parameter IDs mapped to constants or distributions in
+            their original units.
+        name: Optional display label.
+        source: Optional provenance note.
     """
 
     id: str
@@ -57,14 +57,14 @@ class EvaluationError(RuntimeError):
 class EvaluationResult:
     """One concept–scenario evaluation. Includes parameter draws, model outputs, metric values, and the IDs of violated limits.
 
-        Args:
-            concept: Evaluated architecture.
-            scenario_id: Operating scenario ID.
-            sample_index: Zero-based sample index.
-            parameters: Numeric draws and constants by parameter ID.
-            outputs: Model results by output port ID.
-            metrics: Reported values by metric ID.
-            violations: Metric IDs outside their inclusive bounds.
+    Args:
+        concept: Evaluated architecture.
+        scenario_id: Operating scenario ID.
+        sample_index: Zero-based sample index.
+        parameters: Numeric draws and constants by parameter ID.
+        outputs: Model results by output port ID.
+        metrics: Reported values by metric ID.
+        violations: Metric IDs outside their inclusive bounds.
     """
 
     concept: Concept
@@ -84,12 +84,12 @@ class EvaluationResult:
 class RunResult:
     """Collected evaluations and compatibility rejections for one seeded run.
 
-        Args:
-            study_id: Identifier of the study.
-            seed: Seed used for sampling.
-            samples: Requested sample count per concept and scenario.
-            evaluations: Completed sample evaluations.
-            rejected: Concepts rejected by static rules.
+    Args:
+        study_id: Identifier of the study.
+        seed: Seed used for sampling.
+        samples: Requested sample count per concept and scenario.
+        evaluations: Completed sample evaluations.
+        rejected: Concepts rejected by static rules.
     """
 
     study_id: str
@@ -109,14 +109,14 @@ class _Plan:
 class Study:
     """A complete trade-study definition. The runner validates each active model graph and evaluates compatible concepts across the declared scenarios.
 
-        Args:
-            id: Identifier recorded in run results.
-            design_space: Discrete decisions and static compatibility rules.
-            parameters: Numeric inputs and uncertainty definitions.
-            models: Model declarations; dependencies determine execution
-                order.
-            metrics: Reported values, objectives, and feasibility limits.
-            scenarios: Nonempty operating cases. Defaults to one baseline.
+    Args:
+        id: Identifier recorded in run results.
+        design_space: Discrete decisions and static compatibility rules.
+        parameters: Numeric inputs and uncertainty definitions.
+        models: Model declarations; dependencies determine execution
+            order.
+        metrics: Reported values, objectives, and feasibility limits.
+        scenarios: Nonempty operating cases. Defaults to one baseline.
     """
 
     id: str
@@ -219,6 +219,8 @@ class Study:
         sample: int,
     ) -> EvaluationResult:
         context = f"{concept.id} / {scenario.id} / sample {sample}"
+        if concept.design_id:
+            context = f"{concept.design_id} ({context})"
         parameters = {}
         for key, default in plan.parameters.items():
             value = scenario.overrides.get(key, default)
@@ -245,7 +247,7 @@ class Study:
             try:
                 raw = model.evaluate(concept, inputs)
                 if not isinstance(raw, Mapping):
-                    raise ValueError("Expected a mapping of named outputs")
+                    raise TypeError("Expected a mapping of named outputs")
                 expected = {p.id for p in model.outputs}
                 if set(raw) != expected:
                     raise ValueError(
@@ -312,6 +314,7 @@ class Study:
         )
         if case is None:
             raise ValueError(f"Unknown scenario: {scenario!r}")
+        concept = candidate.concept
         return self._evaluate(self._plan(concept), concept, case, seed, sample)
 
     def iter_records(

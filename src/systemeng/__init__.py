@@ -9,6 +9,13 @@ from .concepts import (
     DesignSpace,
     Option,
 )
+from .importance import (
+    ArchitecturalImportance,
+    DecisionImportance,
+    OptionImportance,
+    PairImportance,
+    architectural_importance,
+)
 from .models import Metric, Model, Port
 from .parameters import (
     Beta,
@@ -30,6 +37,7 @@ from .study import (
 )
 
 __all__ = [
+    "ArchitecturalImportance",
     "Beta",
     "Binomial",
     "Candidate",
@@ -37,6 +45,7 @@ __all__ = [
     "Concept",
     "ConceptSummary",
     "Decision",
+    "DecisionImportance",
     "DesignSpace",
     "Discrete",
     "Distribution",
@@ -47,6 +56,8 @@ __all__ = [
     "MetricSummary",
     "Model",
     "Option",
+    "OptionImportance",
+    "PairImportance",
     "Parameter",
     "ParameterCase",
     "Port",
@@ -55,6 +66,7 @@ __all__ = [
     "Study",
     "Triangular",
     "Uniform",
+    "architectural_importance",
     "pareto_front",
     "summarize",
 ]

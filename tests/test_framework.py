@@ -18,6 +18,7 @@ from systemeng import (
     DesignSpace,
     Discrete,
     EvaluationError,
+    EvaluationResult,
     Lognormal,
     Metric,
     Model,
@@ -60,6 +61,48 @@ class StudyTest(unittest.TestCase):
             parameters=backup.parameters[::-1],
         )
         self.assertEqual(run, reordered.run(samples=7, seed=101))
+
+    def test_design_ids_are_unique_and_stable_across_screening_and_runs(self):
+        space = backup.design_space
+        all_designs = {
+            c.concept.id: c.concept.design_id for c in space.candidates()
+        }
+        self.assertEqual(
+            [all_designs[key] for key in sorted(all_designs)],
+            ["D-001", "D-002", "D-003", "D-004"],
+        )
+        reordered = replace(
+            space,
+            decisions=tuple(
+                replace(d, name="New label", options=d.options[::-1])
+                for d in reversed(space.decisions)
+            ),
+            rules=(),
+        )
+        self.assertEqual(
+            all_designs,
+            {
+                c.concept.id: c.concept.design_id
+                for c in reordered.candidates()
+            },
+        )
+        self.assertEqual(
+            DesignSpace().screen(Concept()).concept.design_id, "D-001"
+        )
+
+        full = backup.run(seed=11)
+        for row in (*full.evaluations, *full.rejected):
+            self.assertEqual(
+                row.concept.design_id, all_designs[row.concept.id]
+            )
+        concept = Concept(full.evaluations[0].concept.choices)
+        expected = all_designs[concept.id]
+        subset = backup.run(samples=2, seed=29, concepts=[concept])
+        self.assertEqual(
+            {r.concept.design_id for r in subset.evaluations}, {expected}
+        )
+        self.assertEqual(backup.evaluate(concept).concept.design_id, expected)
+        self.assertIsNone(concept.design_id)
 
     def test_adds_model_without_modifying_the_runner(self):
         additional = Model(
@@ -213,6 +256,34 @@ class StudyTest(unittest.TestCase):
             )
         self.assertEqual(summary[0].metrics["cost"].p95, 3)
 
+    def test_summary_counts_each_failed_metric_separately_from_joint_feasibility(
+        self,
+    ):
+        concept = Concept()
+        records = (
+            EvaluationResult(
+                concept,
+                "baseline",
+                i,
+                {},
+                {},
+                {"mass": mass, "power": power},
+                failed,
+            )
+            for i, (mass, power, failed) in enumerate(
+                (
+                    (360, -20, ("mass", "power")),
+                    (348, -2, ("power",)),
+                    (345, 1, ()),
+                    (344, 15, ()),
+                )
+            )
+        )
+        (summary,) = summarize(records)
+        self.assertEqual(summary.feasibility_rate, 0.5)
+        self.assertEqual(summary.metrics["mass"].violation_count, 1)
+        self.assertEqual(summary.metrics["power"].violation_count, 2)
+
     def test_builtin_distributions(self):
         rng = Random(7)
         self.assertTrue(2 <= Uniform(2, 5).sample(rng) <= 5)
@@ -229,7 +300,7 @@ class StudyTest(unittest.TestCase):
                 "def area(concept, inputs): return {'area': inputs['side'] ** 2}\n"
                 "custom = Study('tile_area', parameters=(Parameter('side', 'Side', 'm', 3),),\n"
                 "  models=(Model('area', (Port('side', 'm'),), (Port('area', 'm2'),), area),),\n"
-                "  metrics=(Metric('area', 'm2', objective='max'),))\n",
+                "  metrics=(Metric('area', 'm2', objective='max', utility=lambda x: x / 10),))\n",
                 encoding="utf-8",
             )
             command = (sys.executable, "-m", "systemeng", "area_study:custom")
@@ -252,10 +323,23 @@ class StudyTest(unittest.TestCase):
             self.assertEqual(
                 data["summaries"][0]["metrics"]["area"]["mean"], 9
             )
+            self.assertNotIn("utility", data["metrics"][0])
+            self.assertEqual(data["metrics"][0]["units"], "m2")
+            self.assertEqual(
+                data["summaries"][0]["metrics"]["area"]["violation_count"], 0
+            )
             self.assertEqual(
                 data["pareto"]["by_scenario"], {"baseline": ["baseline"]}
             )
+            self.assertEqual(
+                data["pareto"]["design_ids_by_scenario"],
+                {"baseline": ["D-001"]},
+            )
+            self.assertEqual(data["summaries"][0]["design_id"], "D-001")
             self.assertEqual(len(data["evaluations"]), 2)
+            self.assertEqual(
+                {r["design_id"] for r in data["evaluations"]}, {"D-001"}
+            )
 
 
 if __name__ == "__main__":

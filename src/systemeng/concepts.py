@@ -2,7 +2,9 @@
 
 from collections.abc import Callable, Iterable, Mapping
 from dataclasses import dataclass, field
+from functools import cached_property
 from itertools import product
+from math import prod
 from re import fullmatch
 from types import MappingProxyType
 from typing import Protocol
@@ -33,10 +35,10 @@ def require_unique(items: Iterable[Identified], kind: str) -> None:
 class Option:
     """One selectable alternative within a decision. The ID, not the name, identifies it in a concept.
 
-        Args:
-            id: Identifier unique within the decision.
-            name: Optional display label.
-            source: Optional provenance note.
+    Args:
+        id: Identifier unique within the decision.
+        name: Optional display label.
+        source: Optional provenance note.
     """
 
     id: str
@@ -48,10 +50,10 @@ class Option:
 class Decision:
     """A discrete architectural choice with one or more options.
 
-        Args:
-            id: Unique decision identifier.
-            options: Nonempty collection of alternatives with distinct IDs.
-            name: Optional display label.
+    Args:
+        id: Unique decision identifier.
+        options: Nonempty collection of alternatives with distinct IDs.
+        name: Optional display label.
     """
 
     id: str
@@ -70,12 +72,15 @@ class Decision:
 class Concept:
     """An immutable mapping from decision IDs to selected option IDs.
 
-        Args:
-            choices: Decision IDs mapped to option IDs. A study requires one
-                choice per decision.
+    Args:
+        choices: Decision IDs mapped to option IDs. A study requires one
+            choice per decision.
     """
 
     choices: Mapping[str, str] = field(default_factory=dict)
+    _design_id: str | None = field(
+        default=None, init=False, repr=False, compare=False
+    )
 
     def __post_init__(self) -> None:
         for decision, option in self.choices.items():
@@ -87,10 +92,16 @@ class Concept:
 
     @property
     def id(self) -> str:
+        """Canonical decision–option key, independent of the design space."""
         return (
             ",".join(f"{k}={v}" for k, v in sorted(self.choices.items()))
             or "baseline"
         )
+
+    @property
+    def design_id(self) -> str | None:
+        """Short design-space reference (e.g. `D-001`), or None before screening."""
+        return self._design_id
 
     def __getitem__(self, decision: str) -> str:
         return self.choices[decision]
@@ -105,10 +116,10 @@ class Concept:
 class CompatibilityRule:
     """A static screening rule. Its check returns true for allowed concepts; its reason describes rejection.
 
-        Args:
-            id: Unique rule identifier.
-            check: Predicate returning true for allowed concepts.
-            reason: Explanation recorded for rejected concepts.
+    Args:
+        id: Unique rule identifier.
+        check: Predicate returning true for allowed concepts.
+        reason: Explanation recorded for rejected concepts.
     """
 
     id: str
@@ -125,9 +136,9 @@ class CompatibilityRule:
 class Candidate:
     """A screened concept and the rules it violated.
 
-        Args:
-            concept: Architecture that was screened.
-            rejected_by: Failed rules, empty when compatible.
+    Args:
+        concept: Architecture that was screened.
+        rejected_by: Failed rules, empty when compatible.
     """
 
     concept: Concept
@@ -142,9 +153,9 @@ class Candidate:
 class DesignSpace:
     """A catalog of decisions and rules that enumerates and screens their Cartesian product.
 
-        Args:
-            decisions: Choices to combine. Empty yields one baseline concept.
-            rules: Compatibility rules applied to each candidate.
+    Args:
+        decisions: Choices to combine. Empty yields one baseline concept.
+        rules: Compatibility rules applied to each candidate.
     """
 
     decisions: tuple[Decision, ...] = ()
@@ -156,17 +167,47 @@ class DesignSpace:
         require_unique(self.decisions, "decision")
         require_unique(self.rules, "compatibility rule")
 
+    @cached_property
+    def _option_indices(self) -> dict[str, dict[str, int]]:
+        return {
+            decision.id: {
+                option_id: i
+                for i, option_id in enumerate(
+                    sorted(o.id for o in decision.options)
+                )
+            }
+            for decision in sorted(self.decisions, key=lambda d: d.id)
+        }
+
+    @cached_property
+    def _design_id_width(self) -> int:
+        return max(3, len(str(prod(map(len, self._option_indices.values())))))
+
     def validate_selector(self, choices: Mapping[str, str]) -> None:
-        catalog = {d.id: {o.id for o in d.options} for d in self.decisions}
+        catalog = self._option_indices
         for key, value in choices.items():
             if key not in catalog or value not in catalog[key]:
                 raise ValueError(f"Unknown decision/option: {key}={value}")
 
     def screen(self, concept: Concept) -> Candidate:
+        """Validate, assign a design ID, and check compatibility.
+
+        The ID is the one-based rank in the full product, ordered by decision
+        ID and then by option ID. Rejected candidates keep their IDs.
+        """
         self.validate_selector(concept.choices)
-        missing = {d.id for d in self.decisions} - concept.choices.keys()
+        missing = self._option_indices.keys() - concept.choices.keys()
         if missing:
             raise ValueError(f"Missing decision choices: {sorted(missing)}")
+
+        rank = 0
+        for key, indices in self._option_indices.items():
+            rank = rank * len(indices) + indices[concept[key]]
+        design_id = f"D-{rank + 1:0{self._design_id_width}d}"
+        if concept.design_id != design_id:
+            # Do not mutate caller-owned concepts or their IDs in other spaces.
+            concept = Concept(concept.choices)
+            object.__setattr__(concept, "_design_id", design_id)
         return Candidate(
             concept, tuple(r for r in self.rules if not r.check(concept))
         )
