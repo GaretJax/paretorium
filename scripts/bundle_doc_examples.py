@@ -33,12 +33,9 @@ def _bundle_sources() -> None:
             )
 
 
-def _publish_example(slug: str, source: str, visualization: str) -> None:
+def _publish_report(slug: str, visualization: str) -> None:
     destination = _DOWNLOADS / "examples" / slug
     destination.mkdir(parents=True, exist_ok=True)
-    for name in (source, visualization):
-        path = _ROOT / name
-        copyfile(path, destination / path.name)
     module = visualization.removesuffix(".py").replace("/", ".")
     # Run each public CLI at its defaults; publish only the two reports.
     # The workshop CLI also writes individual charts that aren't needed here.
@@ -54,8 +51,8 @@ def _publish_example(slug: str, source: str, visualization: str) -> None:
 
 def main() -> None:
     _bundle_sources()
-    for slug, (source, visualization) in _EXAMPLES.items():
-        _publish_example(slug, source, visualization)
+    for slug, (_, visualization) in _EXAMPLES.items():
+        _publish_report(slug, visualization)
 
 
 if __name__ == "__main__":

@@ -2,6 +2,8 @@
 
 A Python framework for architecture trade studies. Define decisions, model dependencies, and uncertain inputs, then compare compatible concepts under explicit scenarios.
 
+[GitHub repository](https://github.com/GaretJax/paretorium) · [PyPI project](https://pypi.org/project/paretorium/)
+
 ## What you can do with Paretorium
 
 - **Compose studies in Python.** Declare the design space, parameters, models, metrics, and scenarios in one importable module. No registration required.
@@ -16,13 +18,13 @@ A Python framework for architecture trade studies. Define decisions, model depen
 
 ## Examples
 
-Open a finished report without installing anything, or read the two Python
-modules that define the study and produce the figures and tables.
+Open a finished report without installing anything, or browse the study
+and visualization source on GitHub.
 
 | Example | Source code | Finished reports |
 | --- | --- | --- |
-| [Workshop backup power](visualization-tutorial.md) — a short first study | [Study](downloads/examples/workshop/example_backup.py) · [Visualization](downloads/examples/workshop/visualize_backup.py) | [Interactive HTML](downloads/examples/workshop/report.html) · [PDF](downloads/examples/workshop/report.pdf) |
-| [Earth-observation satellite](satellite.md) — a larger study with scenario comparisons, utilities, and model wiring | [Study](downloads/examples/satellite/example_satellite.py) · [Visualization](downloads/examples/satellite/visualize_satellite.py) | [Interactive HTML](downloads/examples/satellite/report.html) · [PDF](downloads/examples/satellite/report.pdf) |
+| [Workshop backup power](visualization-tutorial.md) — a short first study | [Study](https://github.com/GaretJax/paretorium/blob/main/studies/example_backup.py) · [Visualization](https://github.com/GaretJax/paretorium/blob/main/studies/visualize_backup.py) | [Interactive HTML](downloads/examples/workshop/report.html) · [PDF](downloads/examples/workshop/report.pdf) |
+| [Earth-observation satellite](satellite.md) — a larger study with scenario comparisons, utilities, and model wiring | [Study](https://github.com/GaretJax/paretorium/blob/main/studies/example_satellite.py) · [Visualization](https://github.com/GaretJax/paretorium/blob/main/studies/visualize_satellite.py) | [Interactive HTML](downloads/examples/satellite/report.html) · [PDF](downloads/examples/satellite/report.pdf) |
 
 To run either example locally, [download both sets of modules as a ZIP](downloads/paretorium-examples.zip)
 and follow the [installation guide](install.md#download-the-examples).

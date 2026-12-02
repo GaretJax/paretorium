@@ -110,7 +110,7 @@ those points and look up the same design ID in the table.
    Available power also separates its uniform assumptions from the fixed
    scenario override.
 
-The declarations are in `studies/example_satellite.py`. The separate
-`studies/visualize_satellite.py` module runs the study once, assembles the
-report, and sends it to both publishers. See
+On GitHub, [the study module](https://github.com/GaretJax/paretorium/blob/main/studies/example_satellite.py)
+contains the declarations, and [the visualization module](https://github.com/GaretJax/paretorium/blob/main/studies/visualize_satellite.py)
+runs the study once and publishes the report in both formats. See
 [Publish a study report](reports.md) to compose one for your own study.
