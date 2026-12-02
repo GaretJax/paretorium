@@ -31,6 +31,7 @@ def require_units(units: str) -> None:
 
 class Distribution(Protocol):
     """Protocol for sampling a finite number using the supplied random generator."""
+
     def sample(self, rng: Random) -> float: ...
 
 
@@ -44,7 +45,12 @@ def validate_value(value: ParameterValue, label: str) -> None:
 
 @dataclass(frozen=True)
 class Uniform:
-    """Uniform distribution over finite bounds with `low < high`."""
+    """Uniform distribution over finite bounds with `low < high`.
+
+        Args:
+            low: Lower bound.
+            high: Upper bound, strictly above the lower bound.
+    """
 
     low: float
     high: float
@@ -58,7 +64,13 @@ class Uniform:
 
 @dataclass(frozen=True)
 class Triangular:
-    """Bounded distribution with a specified mode between its bounds."""
+    """Bounded distribution with a specified mode between its bounds.
+
+        Args:
+            low: Lower bound.
+            mode: Most likely value, within the bounds inclusive.
+            high: Upper bound, strictly above the lower bound.
+    """
 
     low: float
     mode: float
@@ -75,7 +87,13 @@ class Triangular:
 
 @dataclass(frozen=True)
 class Lognormal:
-    """Lognormal parameterized by arithmetic mean and coefficient of variation."""
+    """Lognormal parameterized by arithmetic mean and coefficient of variation.
+
+        Args:
+            mean: Positive arithmetic mean, not the log-space mean.
+            cv: Nonnegative coefficient of variation (standard deviation
+                divided by mean).
+    """
 
     mean: float
     cv: float
@@ -96,7 +114,13 @@ class Lognormal:
 
 @dataclass(frozen=True)
 class Discrete:
-    """Finite numeric outcomes with nonnegative probabilities summing to one."""
+    """Finite numeric outcomes with nonnegative probabilities summing to one.
+
+        Args:
+            values: Nonempty finite numeric outcomes.
+            probabilities: Nonnegative probabilities corresponding to
+                outcomes, summing to one.
+    """
 
     values: tuple[float, ...]
     probabilities: tuple[float, ...]
@@ -121,7 +145,14 @@ class Discrete:
 
 @dataclass(frozen=True)
 class Beta:
-    """Beta distribution with positive shape parameters, scaled to the specified bounds."""
+    """Beta distribution with positive shape parameters, scaled to the specified bounds.
+
+        Args:
+            alpha: Positive first shape parameter.
+            beta: Positive second shape parameter.
+            low: Lower bound of the scaled distribution.
+            high: Upper bound, strictly above the lower bound.
+    """
 
     alpha: float
     beta: float
@@ -147,7 +178,13 @@ class Beta:
 
 @dataclass(frozen=True)
 class Binomial:
-    """Number of successes in `n` trials with success probability `p`."""
+    """Number of successes in `n` trials with success probability `p`.
+
+        Args:
+            n: Nonnegative integer trial count.
+            p: Probability of success in each trial, between zero and one
+                inclusive.
+    """
 
     n: int
     p: float
@@ -173,7 +210,14 @@ def _bounded(low: float, high: float) -> None:
 
 @dataclass(frozen=True)
 class ParameterCase:
-    """Replace a parameter for a matching architecture; units stay unchanged."""
+    """Replace a parameter for a matching architecture; units stay unchanged.
+
+        Args:
+            when: Nonempty decision-ID to option-ID selector.
+            value: Constant or distribution in the original parameter's
+                units.
+            source: Optional provenance note for the replacement.
+    """
 
     when: Mapping[str, str]
     value: ParameterValue
@@ -188,7 +232,17 @@ class ParameterCase:
 
 @dataclass(frozen=True)
 class Parameter:
-    """A named, unit-bearing constant or distribution with optional concept-specific cases."""
+    """A named, unit-bearing constant or distribution with optional concept-specific cases.
+
+        Args:
+            id: Unique parameter identifier.
+            name: Display label.
+            units: Unit string matching consumer ports.
+            distribution: Base constant or sampling distribution.
+            source: Optional provenance note.
+            cases: Option-specific replacements. At most one may match a
+                concept.
+    """
 
     id: str
     name: str

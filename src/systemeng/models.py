@@ -11,7 +11,12 @@ from .parameters import finite_number, require_units
 
 @dataclass(frozen=True)
 class Port:
-    """A named numeric input or output with an exact-match unit string. Use `1` for dimensionless quantities."""
+    """A named numeric input or output with an exact-match unit string. Use `1` for dimensionless quantities.
+
+        Args:
+            id: Quantity ID used to connect producers and consumers.
+            units: Exact unit string. Use `"1"` for dimensionless quantities.
+    """
 
     id: str
     units: str
@@ -28,7 +33,22 @@ type ModelFunction = Callable[
 
 @dataclass(frozen=True)
 class Model:
-    """A callable with declared input and output ports. The optional `when` selector activates it only for matching concepts."""
+    """A callable with declared input and output ports. The optional `when` selector activates it only for matching concepts.
+
+        Args:
+            id: Unique model ID within the study.
+            inputs: Declared numeric input ports supplied by parameters or
+                upstream models. Use an empty tuple for no numeric inputs.
+            outputs: Nonempty tuple of numeric output ports. Each active
+                quantity must have one producer.
+            evaluate: Function called as `evaluate(concept, inputs)`. The
+                inputs are a read-only mapping from declared port IDs to
+                numbers. Return all and only the declared output IDs with
+                finite numeric values.
+            when: Optional decision-ID to option-ID mapping. Every entry must
+                match for the model to run. Omit to activate it for all
+                concepts.
+    """
 
     id: str
     inputs: tuple[Port, ...]
@@ -49,7 +69,17 @@ class Model:
 
 @dataclass(frozen=True)
 class Metric:
-    """A reported quantity with optional inclusive limits and a `min` or `max` objective."""
+    """A reported quantity with optional inclusive limits and a `min` or `max` objective.
+
+        Args:
+            id: ID of a numeric quantity produced by a parameter or model.
+            units: Units matching the producer exactly.
+            objective: `"min"`, `"max"`, or `None` to omit from Pareto
+                ranking.
+            minimum: Inclusive lower feasibility limit, or `None`.
+            maximum: Inclusive upper feasibility limit, or `None`.
+            name: Optional display label.
+    """
 
     id: str
     units: str

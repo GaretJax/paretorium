@@ -25,7 +25,15 @@ from .parameters import (
 
 @dataclass(frozen=True)
 class Scenario:
-    """Named operating conditions with overrides keyed by parameter ID. Overrides take precedence over concept-specific and base values."""
+    """Named operating conditions with overrides keyed by parameter ID. Overrides take precedence over concept-specific and base values.
+
+        Args:
+            id: Unique scenario identifier.
+            overrides: Parameter IDs mapped to constants or distributions in
+                their original units.
+            name: Optional display label.
+            source: Optional provenance note.
+    """
 
     id: str
     overrides: Mapping[str, ParameterValue] = field(default_factory=dict)
@@ -47,7 +55,17 @@ class EvaluationError(RuntimeError):
 
 @dataclass(frozen=True)
 class EvaluationResult:
-    """One concept–scenario evaluation. Includes parameter draws, model outputs, metric values, and the IDs of violated limits."""
+    """One concept–scenario evaluation. Includes parameter draws, model outputs, metric values, and the IDs of violated limits.
+
+        Args:
+            concept: Evaluated architecture.
+            scenario_id: Operating scenario ID.
+            sample_index: Zero-based sample index.
+            parameters: Numeric draws and constants by parameter ID.
+            outputs: Model results by output port ID.
+            metrics: Reported values by metric ID.
+            violations: Metric IDs outside their inclusive bounds.
+    """
 
     concept: Concept
     scenario_id: str
@@ -64,7 +82,15 @@ class EvaluationResult:
 
 @dataclass(frozen=True)
 class RunResult:
-    """Collected evaluations and compatibility rejections for one seeded run."""
+    """Collected evaluations and compatibility rejections for one seeded run.
+
+        Args:
+            study_id: Identifier of the study.
+            seed: Seed used for sampling.
+            samples: Requested sample count per concept and scenario.
+            evaluations: Completed sample evaluations.
+            rejected: Concepts rejected by static rules.
+    """
 
     study_id: str
     seed: int
@@ -81,7 +107,17 @@ class _Plan:
 
 @dataclass(frozen=True)
 class Study:
-    """A complete trade-study definition. The runner validates each active model graph and evaluates compatible concepts across the declared scenarios."""
+    """A complete trade-study definition. The runner validates each active model graph and evaluates compatible concepts across the declared scenarios.
+
+        Args:
+            id: Identifier recorded in run results.
+            design_space: Discrete decisions and static compatibility rules.
+            parameters: Numeric inputs and uncertainty definitions.
+            models: Model declarations; dependencies determine execution
+                order.
+            metrics: Reported values, objectives, and feasibility limits.
+            scenarios: Nonempty operating cases. Defaults to one baseline.
+    """
 
     id: str
     design_space: DesignSpace = field(default_factory=DesignSpace)

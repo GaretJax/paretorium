@@ -31,7 +31,13 @@ def require_unique(items: Iterable[Identified], kind: str) -> None:
 
 @dataclass(frozen=True)
 class Option:
-    """One selectable alternative within a decision. The ID, not the name, identifies it in a concept."""
+    """One selectable alternative within a decision. The ID, not the name, identifies it in a concept.
+
+        Args:
+            id: Identifier unique within the decision.
+            name: Optional display label.
+            source: Optional provenance note.
+    """
 
     id: str
     name: str = ""
@@ -40,7 +46,13 @@ class Option:
 
 @dataclass(frozen=True)
 class Decision:
-    """A discrete architectural choice with one or more options."""
+    """A discrete architectural choice with one or more options.
+
+        Args:
+            id: Unique decision identifier.
+            options: Nonempty collection of alternatives with distinct IDs.
+            name: Optional display label.
+    """
 
     id: str
     options: tuple[Option, ...]
@@ -56,7 +68,12 @@ class Decision:
 
 @dataclass(frozen=True)
 class Concept:
-    """An immutable mapping from decision IDs to selected option IDs."""
+    """An immutable mapping from decision IDs to selected option IDs.
+
+        Args:
+            choices: Decision IDs mapped to option IDs. A study requires one
+                choice per decision.
+    """
 
     choices: Mapping[str, str] = field(default_factory=dict)
 
@@ -86,7 +103,13 @@ class Concept:
 
 @dataclass(frozen=True)
 class CompatibilityRule:
-    """A static screening rule. Its check returns true for allowed concepts; its reason describes rejection."""
+    """A static screening rule. Its check returns true for allowed concepts; its reason describes rejection.
+
+        Args:
+            id: Unique rule identifier.
+            check: Predicate returning true for allowed concepts.
+            reason: Explanation recorded for rejected concepts.
+    """
 
     id: str
     check: Callable[[Concept], bool]
@@ -100,7 +123,12 @@ class CompatibilityRule:
 
 @dataclass(frozen=True)
 class Candidate:
-    """A screened concept and the rules it violated."""
+    """A screened concept and the rules it violated.
+
+        Args:
+            concept: Architecture that was screened.
+            rejected_by: Failed rules, empty when compatible.
+    """
 
     concept: Concept
     rejected_by: tuple[CompatibilityRule, ...]
@@ -112,7 +140,12 @@ class Candidate:
 
 @dataclass(frozen=True)
 class DesignSpace:
-    """A catalog of decisions and rules that enumerates and screens their Cartesian product."""
+    """A catalog of decisions and rules that enumerates and screens their Cartesian product.
+
+        Args:
+            decisions: Choices to combine. Empty yields one baseline concept.
+            rules: Compatibility rules applied to each candidate.
+    """
 
     decisions: tuple[Decision, ...] = ()
     rules: tuple[CompatibilityRule, ...] = ()

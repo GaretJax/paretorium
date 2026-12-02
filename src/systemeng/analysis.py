@@ -12,13 +12,19 @@ from .concepts import Concept
 from .models import Metric
 from .study import EvaluationResult
 
-
 type Statistic = Literal["mean", "p05", "p50", "p95"]
 
 
 @dataclass(frozen=True)
 class MetricSummary:
-    """Mean and interpolated 5th, 50th, and 95th percentiles for one metric."""
+    """Mean and interpolated 5th, 50th, and 95th percentiles for one metric.
+
+        Args:
+            mean: Arithmetic mean.
+            p05: Interpolated fifth percentile.
+            p50: Interpolated median.
+            p95: Interpolated 95th percentile.
+    """
 
     mean: float
     p05: float
@@ -41,7 +47,15 @@ class MetricSummary:
 
 @dataclass(frozen=True)
 class ConceptSummary:
-    """Sample count, joint feasibility rate, and metric summaries for one concept in one scenario."""
+    """Sample count, joint feasibility rate, and metric summaries for one concept in one scenario.
+
+        Args:
+            concept: Architecture summarized.
+            scenario_id: Operating scenario ID.
+            samples: Number of evaluations included.
+            feasibility_rate: Fraction of samples meeting all metric limits.
+            metrics: Summary statistics keyed by metric ID.
+    """
 
     concept: Concept
     scenario_id: str
