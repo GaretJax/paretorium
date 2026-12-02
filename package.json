@@ -2,9 +2,9 @@
   "name": "paretorium-docs",
   "private": true,
   "scripts": {
-    "docs:examples": "uv run --locked --group docs python scripts/bundle_doc_examples.py",
-    "docs:build": "npm run docs:examples && uv run --locked --group docs zensical build",
-    "docs:serve": "npm run docs:examples && uv run --locked --group docs zensical serve",
+    "docs:examples": "uv run --locked --group docs --extra visualization python scripts/bundle_doc_examples.py",
+    "docs:build": "npm run docs:examples && uv run --locked --group docs --extra visualization zensical build",
+    "docs:serve": "npm run docs:examples && uv run --locked --group docs --extra visualization zensical serve",
     "docs:preview": "npm run docs:build && wrangler dev",
     "docs:check": "npm run docs:build && wrangler deploy --dry-run",
     "docs:deploy": "npm run docs:build && wrangler deploy"

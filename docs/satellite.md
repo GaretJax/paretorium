@@ -6,8 +6,13 @@ illustrative; they are not mission design guidance or coursework data.
 If you haven't built a chart yet, start with
 [Create your first tradespace](visualization-tutorial.md).
 
-Get the [downloadable examples](install.md#download-the-examples), then
-run these commands from the folder containing `studies/`:
+Open the [interactive HTML report](downloads/examples/satellite/report.html)
+or the [paginated PDF](downloads/examples/satellite/report.pdf) to follow
+along. The published reports use 128 samples per compatible design and
+scenario, with seed 42.
+
+To reproduce them, get the [downloadable examples](install.md#download-the-examples),
+then run these commands from the folder containing `studies/`:
 
 ```bash
 python -m pip install "paretorium[visualization]"

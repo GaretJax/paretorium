@@ -4,6 +4,11 @@ You’ll run the workshop backup study, plot the choice between installation cos
 and remaining energy, and publish the same chart with a table in HTML and PDF.
 You don't need to write a model or know Altair for this tutorial.
 
+For a preview, open the companion workshop report in
+[interactive HTML](downloads/examples/workshop/report.html) or
+[PDF](downloads/examples/workshop/report.pdf). It shows the short-outage
+scenario and a parameter atlas; this tutorial builds the long-outage chart.
+
 ## 1. Run and summarize the workshop study
 
 Follow the [installation guide](install.md) to set up Python and get the

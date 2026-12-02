@@ -14,6 +14,19 @@ A Python framework for architecture trade studies. Define decisions, model depen
 - **Visualize results out of the box.** Plot parameter distributions, utility curves, Pareto tradespaces, Monte Carlo outcomes, joint outcome contours, and optional percentile ranges. Trace model wiring in a hoverable DAG and explore results in sortable, filterable tables.
 - **Publish and export.** Use the same report definition for interactive HTML and paginated PDF; export individual charts as SVG or display them in Jupyter or Colab. Export study runs to JSON or CSV and importance tables to Excel.
 
+## Examples
+
+Open a finished report without installing anything, or read the two Python
+modules that define the study and produce the figures and tables.
+
+| Example | Source code | Finished reports |
+| --- | --- | --- |
+| [Workshop backup power](visualization-tutorial.md) — a short first study | [Study](downloads/examples/workshop/example_backup.py) · [Visualization](downloads/examples/workshop/visualize_backup.py) | [Interactive HTML](downloads/examples/workshop/report.html) · [PDF](downloads/examples/workshop/report.pdf) |
+| [Earth-observation satellite](satellite.md) — a larger study with scenario comparisons, utilities, and model wiring | [Study](downloads/examples/satellite/example_satellite.py) · [Visualization](downloads/examples/satellite/visualize_satellite.py) | [Interactive HTML](downloads/examples/satellite/report.html) · [PDF](downloads/examples/satellite/report.pdf) |
+
+To run either example locally, [download both sets of modules as a ZIP](downloads/paretorium-examples.zip)
+and follow the [installation guide](install.md#download-the-examples).
+
 ## Where to start
 
 | What you need | Where to start |

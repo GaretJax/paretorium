@@ -1,5 +1,6 @@
 """Export the workshop tradespace and report with the visualization extra."""
 
+import argparse
 from pathlib import Path
 
 from paretorium import summarize
@@ -20,6 +21,12 @@ from .example_backup import study
 
 
 def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--out", type=Path, default=Path("runs/workshop-visualization")
+    )
+    args = parser.parse_args()
+
     metrics = {metric.id: metric for metric in study.metrics}
     summaries = summarize(study.run(samples=500, seed=42).evaluations)
     scenario = "short_outage"
@@ -40,7 +47,7 @@ def main() -> None:
         ),
         introduction="500 illustrative samples per concept and scenario (seed 42).",
     )
-    directory = Path("runs/workshop-visualization")
+    directory = args.out
     for path in export_chart(chart, directory, name="tradespace"):
         print(path)
     print(export_html(report, directory / "report.html"))
