@@ -55,9 +55,10 @@ Install with `uv sync --locked --extra notebook` and use
 atlases, or whole reports in an output cell. Follow the
 [Colab speed–power tutorial](docs/colab.md) to build a small study step by step.
 
-## License
+## License and releases
 
-Paretorium is distributed under the [MIT License](LICENSE).
+Paretorium is distributed under the [MIT License](LICENSE). See the
+[release guide](publishing.md) for the PyPI Trusted Publishing setup.
 
 ## Tests
 

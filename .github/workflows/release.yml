@@ -1,0 +1,81 @@
+---
+name: PyPI release
+
+'on':
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4af415aa62a28a551  # v6
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: astral-sh/setup-uv@37802adc94f370d6bfd71619e3f0bf239e1f3b78  # v7
+        with:
+          version: '0.9.7'
+      - name: Validate release tag
+        if: github.event_name == 'push'
+        run: |
+          git merge-base --is-ancestor HEAD origin/main || {
+            echo 'Release tags must point to a commit on main.' >&2
+            exit 1
+          }
+          uv run --no-project --python 3.13 python - <<'PY'
+          import os
+          import tomllib
+          from pathlib import Path
+
+          with Path('pyproject.toml').open('rb') as project:
+              version = tomllib.load(project)['project']['version']
+          tag = os.environ['GITHUB_REF_NAME']
+          if tag != f'v{version}':
+              raise SystemExit(f'Release tag {tag!r} must match v{version}.')
+          PY
+      - name: Test
+        run: |
+          uv sync --locked --all-extras
+          uv run --no-sync python -m unittest discover -s tests
+      - name: Build and check distributions
+        run: |
+          uv build --out-dir dist
+          uvx --from twine==6.2.0 twine check --strict dist/*.whl dist/*.tar.gz
+          uv venv --python 3.13 "$RUNNER_TEMP/paretorium-wheel"
+          python="$RUNNER_TEMP/paretorium-wheel/bin/python"
+          uv pip install --python "$python" --no-deps dist/*.whl
+          "$python" -I -c 'from paretorium import Study'
+          "$python" -I -m paretorium --help
+      # actions/upload-artifact v7.0.2
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
+        with:
+          name: paretorium-dist
+          path: |
+            dist/*.whl
+            dist/*.tar.gz
+          if-no-files-found: error
+
+  publish:
+    if: github.event_name == 'push' && github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: pypi
+      url: https://pypi.org/project/paretorium/
+    permissions:
+      id-token: write
+    steps:
+      # actions/download-artifact v8.0.2
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333
+        with:
+          name: paretorium-dist
+          path: dist
+      # pypa/gh-action-pypi-publish v1.14.3
+      - uses: >-
+          pypa/gh-action-pypi-publish@7245906fb61fa33a13554f9d5fb856fe61758086
